@@ -1,0 +1,77 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => href === '/' ? pathname === '/' : !href.includes('#') && pathname.startsWith(href);
+---
+<header class="site-header">
+  <nav class="nav container" aria-label="主导航">
+    <a class="brand" href="/" aria-label={`${site.name}的首页`}>
+      <span class="brand-mark"><Icon name="code" size={23} /></span>
+      <span>{site.name}<span class="brand-dot">.</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      {site.navigation.map((item) => <a href={item.href} class:list={[{ active: isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    </div>
+    <div class="nav-actions">
+      <a class="github-link icon-button" href={site.github} target="_blank" rel="noreferrer" aria-label="访问 GitHub（示例链接）"><Icon name="github" /></a>
+      <ThemeToggle />
+      <a class="button contact-button" href="/#contact">联系我</a>
+      <button class="icon-button menu-button" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-links">
+        <span class="menu-open"><Icon name="menu" /></span><span class="menu-close"><Icon name="close" /></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--header); backdrop-filter: blur(16px); }
+  .nav { min-height: 70px; display: flex; align-items: center; gap: 32px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
+  .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--action); color: var(--on-action); box-shadow: 0 5px 12px rgba(9,101,216,.2); }
+  .brand-dot { color: var(--faint); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { position: relative; padding-block: 22px; color: var(--muted); font-size: 14px; font-weight: 550; }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+  .nav-links a.active::after { content: ""; position: absolute; left: 50%; bottom: 13px; width: 16px; height: 3px; border-radius: 3px; background: var(--blue); transform: translateX(-50%); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .contact-button { min-height: 38px; padding: 8px 17px; }
+  .menu-button, .menu-close { display: none; }
+  .menu-button[aria-expanded="true"] .menu-open { display: none; }
+  .menu-button[aria-expanded="true"] .menu-close { display: grid; }
+  @media (max-width: 760px) {
+    .nav { min-height: 60px; gap: 14px; }
+    .brand { font-size: 16px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+    .nav-links { position: absolute; top: 60px; left: 0; right: 0; display: none; padding: 10px 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .nav-links.open { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-links a { padding: 9px 4px; border-radius: 8px; text-align: center; }
+    .nav-links a.active { background: var(--blue-soft); }
+    .nav-links a.active::after { display: none; }
+    .menu-button { display: inline-grid; }
+    .contact-button { display: none; }
+  }
+  @media (max-width: 390px) { .github-link { display: none; } }
+</style>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>('.menu-button');
+  const links = document.querySelector<HTMLElement>('#nav-links');
+  const closeMenu = () => { links?.classList.remove('open'); menuButton?.setAttribute('aria-expanded', 'false'); menuButton?.setAttribute('aria-label', '展开导航'); };
+  menuButton?.addEventListener('click', () => {
+    const open = links?.classList.toggle('open') ?? false;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    if (open) links?.querySelector<HTMLAnchorElement>('a')?.focus();
+  });
+  links?.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && links?.classList.contains('open')) {
+      closeMenu();
+      menuButton?.focus();
+    }
+  });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
+</script>

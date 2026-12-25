@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="contact-panel section" id="contact" aria-labelledby="contact-heading">
+  <div><h2 id="contact-heading">有想法？一起把它做出来。</h2><p>欢迎交流技术、生活，或只是分享一篇有趣的文章。这里也记录我的经历、偏好和正在关注的事物。</p></div>
+  <div class="contact-actions"><button class="button button-secondary" type="button" id="copy-email" data-email={site.email}><Icon name="copy" size={17} />复制邮箱</button><a class="button" href={`mailto:${site.email}`}><Icon name="mail" size={17} />写邮件</a></div>
+</section>
+<div class="toast" id="contact-toast" role="status" aria-live="polite"></div>
+<style>
+  .contact-panel { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 36px; align-items: center; padding: 32px 36px; border: 1px solid color-mix(in srgb, var(--blue) 16%, var(--line)); border-radius: var(--radius-lg); background: var(--blue-soft); }
+  h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.025em; }
+  p { max-width: 650px; margin: 0; color: var(--muted); font-size: 14px; }
+  .contact-actions { display: flex; gap: 12px; }
+  .toast { position: fixed; z-index: 50; right: 20px; bottom: 20px; max-width: calc(100% - 40px); padding: 11px 16px; border-radius: 10px; background: var(--text); color: var(--surface); box-shadow: var(--shadow-md); font-size: 13px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .toast.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 720px) { .contact-panel { grid-template-columns: 1fr; gap: 20px; padding: 25px; } .contact-actions { flex-wrap: wrap; } }
+</style>
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-email');
+  const toast = document.querySelector<HTMLElement>('#contact-toast');
+  let timer: ReturnType<typeof setTimeout>;
+  const notify = (message: string) => { if (!toast) return; clearTimeout(timer); toast.textContent = message; toast.classList.add('visible'); timer = setTimeout(() => toast.classList.remove('visible'), 2400); };
+  copyButton?.addEventListener('click', async () => {
+    const email = copyButton.dataset.email ?? '';
+    try { await navigator.clipboard.writeText(email); notify('邮箱已复制到剪贴板'); }
+    catch { notify(`请手动复制：${email}`); }
+  });
+</script>

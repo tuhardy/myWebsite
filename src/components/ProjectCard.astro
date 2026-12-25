@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import ProjectVisual from './ProjectVisual.astro';
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+---
+<article class="project-card" data-project-card data-category={project.data.category} data-search={`${project.data.title} ${project.data.description} ${project.data.tags.join(' ')}`}>
+  <a class="project-cover" href={`/projects/${project.id}/`} aria-label={`查看${project.data.title}项目详情`}><ProjectVisual variant={project.data.visual} title={project.data.title} /></a>
+  <div class="project-body">
+    <div class="project-meta"><span>{project.data.category}</span><time>{project.data.year}</time></div>
+    <h2><a href={`/projects/${project.id}/`}>{project.data.title}</a></h2>
+    <p>{project.data.description}</p>
+    <div class="card-bottom"><div class="tags">{project.data.tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}</div><a class="card-link" href={`/projects/${project.id}/`} aria-label={`阅读${project.data.title}的实现思路`}><Icon name="arrow" size={17} /></a></div>
+  </div>
+</article>
+<style>
+  .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .project-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 25%, var(--line)); box-shadow: var(--shadow-md); }
+  .project-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  .project-cover :global(svg) { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+  .project-card:hover .project-cover :global(svg) { transform: scale(1.025); }
+  .project-body { padding: 19px 20px 20px; }
+  .project-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--faint); font-size: 12px; }
+  .project-meta span { color: var(--blue); }
+  .project-meta time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  h2 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+  h2 a:hover { color: var(--blue); }
+  p { min-height: 48px; margin: 8px 0 16px; color: var(--muted); font-size: 14px; }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .card-link { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+  .card-link:hover { border-color: var(--blue); color: var(--blue); }
+  @media (max-width: 560px) { .project-body { padding: 16px; } p { min-height: 0; } }
+</style>

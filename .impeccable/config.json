@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-options\\b.html"
+        ],
+        "createdAt": "2026-12-25T15:20:13.247Z",
+        "reason": "assistant reviewed: hero has 64px vertical padding and responsive container gutters; full-bleed background triggered a false positive, text is not flush against a boundary"
+      }
+    ]
+  }
+}

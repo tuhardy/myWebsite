@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Contact from '../../components/Contact.astro';
+import { getPublishedPosts } from '../../utils/content';
+
+const posts = await getPublishedPosts();
+const categories = ['全部', ...new Set(posts.map((post) => post.data.category))];
+---
+<BaseLayout title="博客" description="前端工程、设计交互与学习笔记。">
+  <PageHero title="写作与笔记" description="少而持续地记录，把踩过的坑整理成下次可以复用的方法。" meta={`${posts.length} 篇示例文章`} />
+  <div class="narrow-container blog-content">
+    <div class="filter-row" aria-label="文章分类">{categories.map((category, index) => <button class="filter-button" type="button" data-blog-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}</div>
+    <p class="filter-status" id="blog-filter-status" role="status" aria-live="polite"></p>
+    <div class="article-list">{posts.map((post) => <ArticleRow post={post} showCategory={true} />)}</div>
+    <div class="empty-state" id="blog-empty" hidden><strong>这个分类暂时没有文章</strong>选择“全部”查看其他示例文章。</div>
+    <Contact />
+  </div>
+</BaseLayout>
+<style>
+  .blog-content { padding-top: 40px; }
+  .article-list { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .filter-status { min-height: 22px; margin: -10px 0 12px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) { .blog-content { padding-top: 28px; } }
+</style>
+<script>
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]')];
+  const articles = [...document.querySelectorAll<HTMLElement>('[data-article-row]')];
+  const status = document.querySelector<HTMLElement>('#blog-filter-status');
+  const empty = document.querySelector<HTMLElement>('#blog-empty');
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.blogFilter;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    articles.forEach((article) => { article.hidden = filter !== '全部' && article.dataset.category !== filter; if (!article.hidden) visible++; });
+    if (status) status.textContent = filter === '全部' ? '' : `${filter}：${visible} 篇文章`;
+    if (empty) empty.hidden = visible !== 0;
+  }));
+</script>

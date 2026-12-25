@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="search-area">
+  <form class="search-box" action="/search" method="get" role="search" id="home-search-form">
+    <Icon name="search" size={21} />
+    <input name="q" type="search" autocomplete="off" placeholder="搜索项目、文章或技术关键词" aria-label="搜索项目和文章" />
+    <button class="button" type="submit" id="hero-search-button">搜索</button>
+  </form>
+  <div class="hot-searches"><span>热门搜索：</span>{['Astro', 'React', 'CSS'].map((query) => <button type="button" data-search-query={query}>{query === 'CSS' ? 'CSS 动效' : query}</button>)}</div>
+</div>
+<style>
+  .search-area { max-width: 680px; margin: 0 auto; }
+  .search-box { display: flex; align-items: center; gap: 10px; padding: 7px 7px 7px 20px; border: 1px solid color-mix(in srgb, var(--line) 80%, var(--blue)); border-radius: 999px; background: var(--surface); box-shadow: 0 12px 30px rgba(42,83,128,.1); text-align: left; transition: border-color .2s, box-shadow .2s; }
+  .search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 12%, transparent), 0 14px 32px rgba(42,83,128,.12); }
+  .search-box > svg { flex: none; color: var(--faint); }
+  .search-box input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 15px; }
+  .search-box input:focus-visible { outline: 0; }
+  .search-box .button { min-height: 42px; padding-inline: 25px; border-radius: 999px; }
+  .hot-searches { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; color: var(--faint); font-size: 13px; }
+  .hot-searches button { border: 0; padding: 0; background: none; color: var(--blue); }
+  .hot-searches button:hover { text-decoration: underline; }
+  @media (max-width: 560px) { .search-box { padding-left: 15px; } .search-box .button { padding-inline: 18px; } .hot-searches { gap: 8px 12px; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#home-search-form');
+  const input = form?.querySelector<HTMLInputElement>('input[name="q"]');
+  document.querySelectorAll<HTMLButtonElement>('[data-search-query]').forEach((button) => button.addEventListener('click', () => {
+    if (!form || !input) return;
+    input.value = button.dataset.searchQuery ?? '';
+    form.requestSubmit();
+  }));
+</script>

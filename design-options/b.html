@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="个人网站方案 B：项目作品型，突出项目演示与案例浏览。" />
+  <title>Timeless J · 项目作品型个人网站</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch (_) {}</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb; --surface: #fff; --soft: #eef3f8; --text: #172033;
+      --muted: #58677c; --faint: #667085; --line: #e3eaf2; --blue: #0965d8;
+      --blue-soft: #e9f2ff; --action: #0965d8; --action-hover: #0756ba;
+      --header: rgba(255,255,255,.9); --shadow: 0 10px 30px rgba(35,66,105,.08);
+      --shadow-lg: 0 24px 60px rgba(35,77,126,.13); --selection: #cfe4ff;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101722; --surface: #182231; --soft: #222e3e; --text: #edf3fb;
+      --muted: #adbbcd; --faint: #8e9eb3; --line: #2d3b4e; --blue: #7eb5ff;
+      --blue-soft: #1b3554; --header: rgba(16,23,34,.9); --shadow: 0 10px 30px rgba(0,0,0,.18);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.28); --selection: #294e7b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; padding-bottom: 72px; background: var(--bg); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 4px; }
+    ::selection { background: var(--selection); color: var(--text); }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--header); backdrop-filter: blur(16px); }
+    .nav { min-height: 70px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-size: 18px; font-weight: 750; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--action); color: #fff; }
+    .brand-mark .icon { width: 23px; height: 23px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { padding: 22px 0; color: var(--muted); font-size: 14px; font-weight: 550; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; transition: border-color .2s, transform .2s; }
+    .icon-button:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .contact-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; background: var(--action); color: #fff; font-weight: 650; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; }
+    .contact-button { padding: 9px 17px; font-size: 14px; }
+    .contact-button:hover, .primary-button:hover { background: var(--action-hover); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(9,101,216,.2); }
+    .menu-button { display: none; }
+    .theme-sun { display: none; }
+    html[data-theme="dark"] .theme-sun { display: block; }
+    html[data-theme="dark"] .theme-moon { display: none; }
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 85% 20%, rgba(159,226,230,.35), transparent 30%), radial-gradient(circle at 12% 10%, rgba(184,211,255,.4), transparent 30%), linear-gradient(130deg,#f1f6ff,#f8faff 58%,#edf9f8); }
+    html[data-theme="dark"] .hero { background: radial-gradient(circle at 85% 20%, rgba(34,111,116,.22), transparent 30%), radial-gradient(circle at 12% 10%, rgba(43,84,139,.25), transparent 30%), linear-gradient(130deg,#142035,#111a28 58%,#11262b); }
+    .hero::after { content: ""; position: absolute; width: 420px; height: 420px; right: -190px; top: -160px; border: 1px solid rgba(22,119,255,.13); border-radius: 50%; box-shadow: 0 0 0 60px rgba(22,119,255,.025), 0 0 0 120px rgba(22,119,255,.02); }
+    .hero-grid { position: relative; z-index: 1; min-height: 620px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; padding-block: 64px; }
+    .hero-copy h1 { margin: 0; font-size: clamp(40px,4.5vw,60px); line-height: 1.18; letter-spacing: -.045em; text-wrap: balance; }
+    .hero-copy h1 span { color: var(--blue); }
+    .hero-copy > p { max-width: 490px; margin: 22px 0 28px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .primary-button { padding: 12px 20px; }
+    .primary-button .icon { width: 18px; }
+    .secondary-button { display: inline-flex; align-items: center; padding: 11px 19px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; cursor: pointer; }
+    .secondary-button:hover { border-color: var(--blue); color: var(--blue); }
+    .current-focus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 34px; color: var(--muted); font-size: 12px; }
+    .focus-tag { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb,var(--surface) 70%,transparent); color: var(--muted); }
+    .workbench { position: relative; }
+    .workbench::before { content: ""; position: absolute; inset: 22px -18px -18px 22px; border: 1px solid rgba(22,119,255,.15); border-radius: 20px; }
+    .browser { position: relative; overflow: hidden; border: 1px solid rgba(190,208,229,.8); border-radius: 18px; background: #fff; box-shadow: var(--shadow-lg); transform: rotate(1.2deg); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+    .workbench:hover .browser { transform: rotate(0); }
+    .browser-bar { height: 42px; display: flex; align-items: center; gap: 6px; padding: 0 15px; border-bottom: 1px solid #e7edf4; background: #f8fafc; }
+    .browser-dot { width: 8px; height: 8px; border-radius: 50%; background: #d4dce7; }
+    .browser-address { width: 42%; height: 19px; margin: auto; border-radius: 6px; background: #edf1f6; }
+    .browser-view { aspect-ratio: 1.28; }
+    .browser-view svg { width: 100%; height: 100%; }
+    .workbench-caption { position: absolute; right: -12px; bottom: -28px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #1c9b73; box-shadow: 0 0 0 4px rgba(28,155,115,.12); }
+    main { padding-block: 70px; }
+    .page-section { margin-top: 86px; }
+    .page-section:first-child { margin-top: 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading h2 { margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -.03em; }
+    .section-heading p { max-width: 500px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .section-heading > span { color: var(--faint); font-size: 13px; }
+    .project-explorer { display: grid; grid-template-columns: 320px minmax(0,1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .project-tabs { display: flex; flex-direction: column; padding: 12px; border-right: 1px solid var(--line); background: var(--soft); }
+    .project-tab { display: grid; grid-template-columns: 34px minmax(0,1fr) 18px; gap: 12px; align-items: center; width: 100%; padding: 19px 15px; border: 1px solid transparent; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; transition: background .2s,border-color .2s; }
+    .project-tab + .project-tab { margin-top: 5px; }
+    .project-tab:hover { background: color-mix(in srgb,var(--surface) 65%,transparent); }
+    .project-tab[aria-selected="true"] { border-color: var(--line); background: var(--surface); box-shadow: 0 5px 14px rgba(34,66,105,.06); }
+    .tab-index { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .project-tab[aria-selected="true"] .tab-index { color: var(--blue); }
+    .tab-copy strong { display: block; margin-bottom: 3px; font-size: 15px; }
+    .tab-copy small { display: block; color: var(--muted); font-size: 12px; }
+    .project-tab > .icon { width: 16px; color: var(--faint); }
+    .project-tab[aria-selected="true"] > .icon { color: var(--blue); }
+    .project-display { min-width: 0; padding: 26px; }
+    .project-scene { overflow: hidden; aspect-ratio: 16/8.6; border-radius: 12px; background: #edf4ff; }
+    .project-scene svg { width: 100%; height: 100%; }
+    .project-scene[hidden] { display: none; }
+    .project-info { padding-top: 22px; }
+    .project-info-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+    .project-info h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
+    .project-year { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .project-info > p { max-width: 650px; margin: 9px 0 15px; color: var(--muted); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { padding: 4px 10px; border-radius: 6px; background: var(--blue-soft); color: var(--blue); font-size: 12px; }
+    .case-notes { margin-top: 19px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .case-notes summary { width: fit-content; color: var(--blue); font-size: 13px; font-weight: 650; cursor: pointer; }
+    .case-notes p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .blog-controls { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+    .filter-button { padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; font-size: 13px; }
+    .filter-button:hover { border-color: var(--blue); color: var(--blue); }
+    .filter-button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 650; }
+    .article-stream { border-top: 1px solid var(--line); }
+    .article-row { display: grid; grid-template-columns: 110px minmax(0,1fr) 150px 24px; gap: 24px; align-items: center; padding: 25px 10px; border-bottom: 1px solid var(--line); transition: padding .25s,background .25s; }
+    .article-row:hover { padding-inline: 18px; background: var(--blue-soft); }
+    .article-row[hidden] { display: none; }
+    .article-date { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .article-row h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.5; }
+    .article-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .article-category { color: var(--muted); font-size: 12px; }
+    .article-row > .icon { width: 18px; color: var(--faint); }
+    .article-empty { padding: 28px; color: var(--muted); text-align: center; }
+    .article-empty[hidden] { display: none; }
+    .skills-wrap { padding: 34px 36px; border: 1px solid #d8e6f8; border-radius: 18px; background: var(--blue-soft); }
+    .skills-wrap .section-heading { margin-bottom: 22px; }
+    .skill-row { display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 24px; padding: 19px 0; border-top: 1px solid color-mix(in srgb,var(--blue) 14%,var(--line)); }
+    .skill-row h3 { margin: 0; font-size: 14px; }
+    .skill-row .tag { background: var(--surface); }
+    .contact-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 44px; border-radius: 20px; background: #0965d8; color: #fff; }
+    .contact-panel::after { content: "</>"; position: absolute; right: 220px; top: -38px; color: rgba(255,255,255,.08); font: 800 150px/1 system-ui; letter-spacing: -.1em; transform: rotate(-10deg); pointer-events: none; }
+    .contact-panel h2 { position: relative; z-index: 1; margin: 0 0 10px; font-size: 30px; letter-spacing: -.03em; }
+    .contact-panel p { position: relative; z-index: 1; max-width: 650px; margin: 0; color: #e0edff; font-size: 14px; }
+    .contact-panel .secondary-button { position: relative; z-index: 1; border-color: #fff; background: #fff; color: #0756ba; }
+    .site-footer { padding: 26px 0 30px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .preview-switch { position: fixed; z-index: 40; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 9px 12px 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 10px 30px rgba(23,32,51,.15); font-size: 12px; white-space: nowrap; }
+    .preview-switch span { color: var(--muted); }
+    .preview-switch a { padding: 5px 12px; border-radius: 999px; background: var(--action); color: #fff; font-weight: 650; }
+    @media (max-width: 940px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+      .project-explorer { grid-template-columns: 260px minmax(0,1fr); }
+      .article-row { grid-template-columns: 90px minmax(0,1fr) 24px; }
+      .article-category { display: none; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 28px,1180px); }
+      .nav { min-height: 60px; gap: 14px; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+      .nav-links { position: absolute; top: 60px; left: 0; right: 0; display: none; padding: 10px 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+      .nav-links.open { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+      .nav-links a { padding: 9px 4px; border-radius: 8px; text-align: center; }
+      .nav-links a.active { background: var(--blue-soft); }
+      .contact-button { display: none; }
+      .menu-button { display: grid; }
+      .hero-grid { min-height: auto; grid-template-columns: 1fr; gap: 46px; padding-block: 48px 66px; }
+      .hero-copy h1 { font-size: clamp(36px,10vw,48px); }
+      .hero-copy > p { margin-block: 17px 24px; font-size: 15px; }
+      .current-focus { margin-top: 26px; }
+      .workbench { width: calc(100% - 8px); }
+      .workbench::before { inset: 12px -10px -10px 12px; }
+      .browser { transform: none; }
+      .workbench-caption { right: -8px; bottom: -32px; }
+      main { padding-block: 50px; }
+      .page-section { margin-top: 62px; }
+      .section-heading { align-items: start; margin-bottom: 22px; }
+      .section-heading h2 { font-size: 26px; }
+      .section-heading > span { display: none; }
+      .project-explorer { grid-template-columns: 1fr; }
+      .project-tabs { flex-direction: row; overflow-x: auto; padding: 9px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+      .project-tab { min-width: 205px; grid-template-columns: 24px minmax(0,1fr); padding: 13px 12px; }
+      .project-tab + .project-tab { margin: 0 0 0 5px; }
+      .project-tab > .icon { display: none; }
+      .project-display { padding: 16px; }
+      .project-scene { aspect-ratio: 16/10; }
+      .project-info h3 { font-size: 20px; }
+      .article-row { grid-template-columns: minmax(0,1fr) 20px; gap: 8px 12px; padding: 20px 6px; }
+      .article-date { grid-column: 1; }
+      .article-row h3 { font-size: 16px; }
+      .article-row p { display: none; }
+      .article-row > .icon { grid-column: 2; grid-row: 1 / span 2; }
+      .skills-wrap { padding: 25px 22px; }
+      .skill-row { grid-template-columns: 1fr; gap: 10px; }
+      .contact-panel { grid-template-columns: 1fr; padding: 30px 25px; }
+      .contact-panel::after { right: -10px; }
+      .contact-panel .secondary-button { width: fit-content; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin-top: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark"><svg class="icon"><use href="#i-code"/></svg></span>Timeless J<span style="color:var(--faint);font-weight:500">.</span></a>
+      <div class="nav-links" id="nav-links"><a class="active" href="#top">首页</a><a href="#projects">项目</a><a href="#blog">博客</a><a href="#skills">Skills</a></div>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式"><svg class="icon theme-moon"><use href="#i-moon"/></svg><svg class="icon theme-sun"><use href="#i-sun"/></svg></button>
+        <a class="contact-button" href="#contact">联系我</a>
+        <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-links"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <h1>你好，我是Timeless J。<br><span>我把想法做成</span><br>清晰好用的产品。</h1>
+        <p>一个关注设计细节与代码质量的普通人。这里不仅展示结果，也记录每个项目背后的思考。</p>
+        <div class="hero-actions"><a class="primary-button" href="#projects">查看精选项目<svg class="icon"><use href="#i-arrow"/></svg></a><a class="secondary-button" href="#blog">阅读我的博客</a></div>
+        <div class="current-focus"><span>最近关注</span><span class="focus-tag">Astro</span><span class="focus-tag">交互设计</span><span class="focus-tag">Web 性能</span></div>
+      </div>
+      <div class="workbench" aria-label="精选项目 Flow 的界面预览">
+        <div class="browser">
+          <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address"></span></div>
+          <div class="browser-view"><svg viewBox="0 0 600 470" role="img" aria-label="Flow 任务管理应用 dashboard 插画"><rect width="600" height="470" fill="#f3f7fc"/><rect width="132" height="470" fill="#172b4d"/><circle cx="29" cy="35" r="9" fill="#5a9cff"/><rect x="47" y="29" width="55" height="12" rx="5" fill="#d7e7ff"/><rect x="23" y="78" width="85" height="31" rx="7" fill="#29456d"/><rect x="34" y="90" width="51" height="7" rx="3" fill="#c5dbfb"/><rect x="34" y="132" width="57" height="7" rx="3" fill="#8299b8"/><rect x="34" y="160" width="45" height="7" rx="3" fill="#8299b8"/><rect x="34" y="188" width="54" height="7" rx="3" fill="#8299b8"/><rect x="159" y="32" width="142" height="20" rx="7" fill="#263954"/><rect x="459" y="28" width="108" height="31" rx="9" fill="#1677ff"/><rect x="159" y="80" width="408" height="80" rx="12" fill="#fff"/><rect x="180" y="99" width="84" height="9" rx="4" fill="#8b9bb0"/><rect x="180" y="120" width="117" height="18" rx="6" fill="#253752"/><rect x="342" y="100" width="81" height="37" rx="8" fill="#eaf3ff"/><rect x="438" y="100" width="105" height="37" rx="8" fill="#eaf8f3"/><rect x="159" y="183" width="126" height="249" rx="12" fill="#e9eef5"/><rect x="302" y="183" width="126" height="249" rx="12" fill="#e9eef5"/><rect x="445" y="183" width="122" height="249" rx="12" fill="#e9eef5"/><rect x="174" y="199" width="53" height="9" rx="4" fill="#74869e"/><rect x="174" y="222" width="96" height="71" rx="9" fill="#fff"/><rect x="183" y="235" width="65" height="7" rx="3" fill="#5f718a"/><rect x="183" y="251" width="52" height="6" rx="3" fill="#c2cedd"/><circle cx="189" cy="276" r="7" fill="#75bdae"/><rect x="174" y="307" width="96" height="88" rx="9" fill="#fff"/><rect x="317" y="199" width="53" height="9" rx="4" fill="#74869e"/><rect x="317" y="222" width="96" height="112" rx="9" fill="#fff"/><rect x="327" y="236" width="67" height="7" rx="3" fill="#5f718a"/><rect x="327" y="252" width="55" height="6" rx="3" fill="#c2cedd"/><rect x="327" y="268" width="61" height="6" rx="3" fill="#d3dce8"/><circle cx="333" cy="315" r="7" fill="#86aef0"/><rect x="460" y="199" width="53" height="9" rx="4" fill="#74869e"/><rect x="460" y="222" width="92" height="71" rx="9" fill="#fff"/><rect x="470" y="235" width="62" height="7" rx="3" fill="#5f718a"/><rect x="470" y="251" width="48" height="6" rx="3" fill="#c2cedd"/></svg></div>
+        </div>
+        <div class="workbench-caption"><span class="status-dot"></span><span>精选项目 · Flow 任务管理</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="page-section" id="projects">
+      <div class="section-heading"><div><h2>精选项目</h2><p>点击左侧切换项目，在同一块画布中快速比较界面、技术栈与实现思路。</p></div><span>3 个示例项目</span></div>
+      <div class="project-explorer">
+        <div class="project-tabs" role="tablist" aria-label="精选项目列表">
+          <button class="project-tab" id="tab-flow" type="button" role="tab" aria-selected="true" aria-controls="project-panel" data-project="flow"><span class="tab-index">01</span><span class="tab-copy"><strong>Flow 任务管理</strong><small>协作体验 · Web 应用</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="project-tab" id="tab-mark" type="button" role="tab" aria-selected="false" aria-controls="project-panel" data-project="mark" tabindex="-1"><span class="tab-index">02</span><span class="tab-copy"><strong>Mark 写作工作台</strong><small>内容创作 · 效率工具</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="project-tab" id="tab-motion" type="button" role="tab" aria-selected="false" aria-controls="project-panel" data-project="motion" tabindex="-1"><span class="tab-index">03</span><span class="tab-copy"><strong>Motion Lab</strong><small>交互动效 · 创意实验</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="project-display" id="project-panel" role="tabpanel" aria-labelledby="tab-flow">
+          <div class="project-scene" data-scene="flow"><svg viewBox="0 0 720 380" role="img" aria-label="Flow 项目大图画布"><rect width="720" height="380" fill="#eaf3ff"/><circle cx="623" cy="69" r="108" fill="#dbeaff"/><rect x="96" y="48" width="528" height="294" rx="16" fill="#fff" stroke="#c8dbef"/><rect x="96" y="48" width="118" height="294" rx="16" fill="#1a3154"/><rect x="122" y="77" width="64" height="12" rx="5" fill="#d3e5ff"/><rect x="120" y="119" width="70" height="25" rx="6" fill="#345277"/><rect x="131" y="128" width="45" height="7" rx="3" fill="#c1d9fb"/><rect x="243" y="78" width="130" height="17" rx="6" fill="#263b58"/><rect x="518" y="73" width="77" height="26" rx="8" fill="#1677ff"/><rect x="243" y="124" width="106" height="180" rx="9" fill="#eff3f8"/><rect x="364" y="124" width="106" height="180" rx="9" fill="#eff3f8"/><rect x="485" y="124" width="106" height="180" rx="9" fill="#eff3f8"/><rect x="255" y="143" width="82" height="55" rx="7" fill="#fff"/><rect x="255" y="211" width="82" height="72" rx="7" fill="#fff"/><rect x="376" y="143" width="82" height="91" rx="7" fill="#fff"/><rect x="497" y="143" width="82" height="55" rx="7" fill="#fff"/><rect x="266" y="155" width="50" height="6" rx="3" fill="#748aa5"/><rect x="266" y="169" width="39" height="5" rx="2" fill="#d0dceb"/><circle cx="270" cy="185" r="5" fill="#68b7a6"/><rect x="387" y="155" width="51" height="6" rx="3" fill="#748aa5"/><rect x="387" y="169" width="43" height="5" rx="2" fill="#d0dceb"/><rect x="508" y="155" width="50" height="6" rx="3" fill="#748aa5"/></svg></div>
+          <div class="project-scene" data-scene="mark" hidden><svg viewBox="0 0 720 380" role="img" aria-label="Mark 写作项目大图画布"><rect width="720" height="380" fill="#e8f7f4"/><path d="M0 320 720 60" stroke="#d3ece7" stroke-width="90" opacity=".5"/><rect x="105" y="45" width="510" height="295" rx="16" fill="#fff" stroke="#c7e0db"/><rect x="105" y="45" width="510" height="34" rx="16" fill="#f2f7f6"/><circle cx="126" cy="62" r="4" fill="#f19384"/><circle cx="140" cy="62" r="4" fill="#e9be63"/><circle cx="154" cy="62" r="4" fill="#6ab99d"/><rect x="129" y="103" width="119" height="208" rx="8" fill="#f0f5f4"/><rect x="146" y="124" width="77" height="8" rx="4" fill="#8ca6a1"/><rect x="146" y="151" width="61" height="7" rx="3" fill="#becdca"/><rect x="146" y="175" width="70" height="7" rx="3" fill="#becdca"/><rect x="277" y="109" width="190" height="18" rx="6" fill="#2b4541"/><rect x="277" y="153" width="286" height="7" rx="3" fill="#b6c7c3"/><rect x="277" y="176" width="254" height="7" rx="3" fill="#c8d5d2"/><rect x="277" y="199" width="273" height="7" rx="3" fill="#c8d5d2"/><rect x="277" y="238" width="99" height="12" rx="5" fill="#51a895"/><rect x="277" y="274" width="247" height="7" rx="3" fill="#c8d5d2"/></svg></div>
+          <div class="project-scene" data-scene="motion" hidden><svg viewBox="0 0 720 380" role="img" aria-label="Motion Lab 项目大图画布"><rect width="720" height="380" fill="#f0edff"/><path d="M87 291C188 45 426 48 634 203" fill="none" stroke="#d4cbf3" stroke-width="3" stroke-dasharray="8 11"/><circle cx="188" cy="178" r="83" fill="#ddd5f8"/><circle cx="188" cy="178" r="49" fill="#9078e5"/><rect x="326" y="76" width="195" height="195" rx="40" fill="#fff" stroke="#d4cbed" transform="rotate(8 423 173)"/><path d="m395 132 70 42-70 42Z" fill="#7358d8"/><circle cx="550" cy="266" r="44" fill="#ffca77"/><path d="M93 322h534" stroke="#d6cfec" stroke-width="2"/><circle cx="112" cy="322" r="7" fill="#8d76df"/><circle cx="607" cy="322" r="7" fill="#8d76df"/></svg></div>
+          <div class="project-info">
+            <div class="project-info-top"><h3 id="project-title">Flow 任务管理</h3><span class="project-year" id="project-year">2026</span></div>
+            <p id="project-description">一个强调键盘操作与清晰信息层级的轻量协作看板，让任务状态一眼可见。</p>
+            <div class="tags" id="project-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">可访问性</span></div>
+            <details class="case-notes"><summary>查看实现思路</summary><p id="project-notes">以键盘操作闭环为核心：所有任务都可以通过方向键与快捷键移动，同时保留清晰的焦点状态和屏幕阅读器提示。</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="blog">
+      <div class="section-heading"><div><h2>写作与笔记</h2><p>少而持续地记录，把踩过的坑整理成下次可以复用的方法。</p></div><span>按主题浏览</span></div>
+      <div class="blog-controls" aria-label="文章分类"><button class="filter-button" type="button" aria-pressed="true" data-filter="all">全部</button><button class="filter-button" type="button" aria-pressed="false" data-filter="engineering">前端工程</button><button class="filter-button" type="button" aria-pressed="false" data-filter="design">设计交互</button><button class="filter-button" type="button" aria-pressed="false" data-filter="notes">学习笔记</button></div>
+      <div class="article-stream">
+        <a class="article-row" href="#article-note" data-category="engineering"><time class="article-date" datetime="2026-12-18">2026.12.18</time><div><h3>用 Astro 内容集合维护一个长期可写的博客</h3><p>从目录结构、类型约束到文章详情页的一次完整整理。</p></div><span class="article-category">前端工程</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="article-row" href="#article-note" data-category="design"><time class="article-date" datetime="2026-12-06">2026.12.06</time><div><h3>让界面动起来之前，先想清楚这三个问题</h3><p>动效不是装饰：反馈、空间关系与操作连续性。</p></div><span class="article-category">设计交互</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="article-row" href="#article-note" data-category="engineering"><time class="article-date" datetime="2026-11-22">2026.11.22</time><div><h3>为小网站做一个足够好用的即时搜索</h3><p>不依赖重型框架，处理过滤、状态提示与键盘体验。</p></div><span class="article-category">前端工程</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="article-row" href="#article-note" data-category="notes"><time class="article-date" datetime="2026-11-08">2026.11.08</time><div><h3>用 CSS 变量建立一套轻量设计 Tokens</h3><p>从颜色角色开始，让主题切换不再依赖零散覆盖。</p></div><span class="article-category">学习笔记</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="article-empty" id="article-empty" hidden>这个分类下还没有示例文章。</div>
+    </section>
+
+    <section class="page-section skills-wrap" id="skills">
+      <div class="section-heading"><div><h2>Skills</h2><p>不把技能做成夸张的进度条，只呈现实际使用与正在学习的方向。</p></div></div>
+      <div class="skill-row"><h3>开发基础</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">Git</span></div></div>
+      <div class="skill-row"><h3>框架与工具</h3><div class="tags"><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Astro</span><span class="tag">Vite</span></div></div>
+      <div class="skill-row"><h3>设计与体验</h3><div class="tags"><span class="tag">响应式设计</span><span class="tag">交互动效</span><span class="tag">可访问性</span><span class="tag">设计 Tokens</span></div></div>
+    </section>
+
+    <section class="page-section contact-panel" id="contact">
+      <div><h2>从一次交流开始。</h2><p>如果你正在做一个有趣的产品，或想聊聊前端与设计，欢迎写信给我。这里也可以扩展为关于、经历与简历入口。</p></div>
+      <a class="secondary-button" href="mailto:hello@example.com">hello@example.com<svg class="icon" style="width:17px;margin-left:8px"><use href="#i-arrow"/></svg></a>
+    </section>
+    <p id="article-note" style="margin:24px 0 0;color:var(--faint);font-size:12px">原型说明：项目、文章与邮箱均为示例内容，正式版本将替换为真实资料和详情页。</p>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner container"><div>© 2026 Timeless J · 项目作品型方案</div><span>保持好奇，持续构建</span></div></footer>
+  <div class="preview-switch"><a href="./a.html">← 查看方案 A</a><span>方案 B · 项目作品型</span></div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.querySelector('#theme-toggle');
+    const setThemeLabel = () => themeToggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+    setThemeLabel();
+    themeToggle.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch (_) {} setThemeLabel(); });
+
+    const menuToggle = document.querySelector('#menu-toggle');
+    const navLinks = document.querySelector('#nav-links');
+    menuToggle.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? '收起导航' : '展开导航'); });
+    navLinks.addEventListener('click', () => { navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); });
+
+    const projects = {
+      flow: { title: 'Flow 任务管理', year: '2026', description: '一个强调键盘操作与清晰信息层级的轻量协作看板，让任务状态一眼可见。', tags: ['React','TypeScript','可访问性'], notes: '以键盘操作闭环为核心：所有任务都可以通过方向键与快捷键移动，同时保留清晰的焦点状态和屏幕阅读器提示。' },
+      mark: { title: 'Mark 写作工作台', year: '2026', description: '为技术写作者设计的 Markdown 编辑与内容管理界面，减少写作时的工具干扰。', tags: ['Astro','Markdown','内容集合'], notes: '内容文件是唯一数据源，列表、标签和详情页都从同一集合生成；新增文章时无需改动任何组件。' },
+      motion: { title: 'Motion Lab', year: '2025', description: '探索滚动、物理运动与微交互的一组轻量前端实验，强调反馈而非视觉堆砌。', tags: ['CSS','JavaScript','动效设计'], notes: '动效统一使用可复用的时间曲线，并尊重 prefers-reduced-motion；在减少动态效果时，所有内容仍然默认可读。' }
+    };
+    const tabs = [...document.querySelectorAll('.project-tab')];
+    function selectProject(tab, focus = false) {
+      const key = tab.dataset.project;
+      const project = projects[key];
+      tabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+      document.querySelectorAll('.project-scene').forEach(scene => { scene.hidden = scene.dataset.scene !== key; });
+      document.querySelector('#project-panel').setAttribute('aria-labelledby', tab.id);
+      document.querySelector('#project-title').textContent = project.title;
+      document.querySelector('#project-year').textContent = project.year;
+      document.querySelector('#project-description').textContent = project.description;
+      document.querySelector('#project-notes').textContent = project.notes;
+      document.querySelector('#project-tags').replaceChildren(...project.tags.map(tag => { const span = document.createElement('span'); span.className = 'tag'; span.textContent = tag; return span; }));
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab,index) => {
+      tab.addEventListener('click', () => selectProject(tab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (['ArrowRight','ArrowDown'].includes(event.key)) next = (index + 1) % tabs.length;
+        if (['ArrowLeft','ArrowUp'].includes(event.key)) next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        selectProject(tabs[next],true);
+      });
+    });
+
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const articles = [...document.querySelectorAll('.article-row')];
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+      let visible = 0;
+      articles.forEach(article => { article.hidden = button.dataset.filter !== 'all' && article.dataset.category !== button.dataset.filter; if (!article.hidden) visible++; });
+      document.querySelector('#article-empty').hidden = visible !== 0;
+    }));
+
+    const sections = [...document.querySelectorAll('#projects,#blog,#skills')];
+    const navItems = [...navLinks.querySelectorAll('a')];
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; navItems.forEach(link => link.classList.toggle('active',link.getAttribute('href') === `#${entry.target.id}`)); }),{rootMargin:'-20% 0px -65% 0px'});
+      sections.forEach(section => observer.observe(section));
+    }
+  </script>
+</body>
+</html>

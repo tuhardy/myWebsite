@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+---
+<button class="icon-button theme-toggle" type="button" aria-label="切换深色模式" title="切换颜色主题">
+  <span class="theme-moon"><Icon name="moon" /></span>
+  <span class="theme-sun"><Icon name="sun" /></span>
+</button>
+
+<style>
+  .theme-toggle span { display: grid; place-items: center; }
+  .theme-sun { display: none !important; }
+  :global(html[data-theme="dark"]) .theme-sun { display: grid !important; }
+  :global(html[data-theme="dark"]) .theme-moon { display: none !important; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+  const updateLabels = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    buttons.forEach((button) => button.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式'));
+  };
+  updateLabels();
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('portfolio-theme', theme); } catch { /* 无存储权限时仍可切换当前页面。 */ }
+    updateLabels();
+  }));
+</script>

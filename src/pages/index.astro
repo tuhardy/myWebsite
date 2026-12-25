@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import ProjectExplorer from '../components/ProjectExplorer.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { getOrderedProjects, getPublishedPosts } from '../utils/content';
+
+const projects = await getOrderedProjects();
+const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 3);
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
+---
+<BaseLayout>
+  <section class="hero" id="home-hero">
+    <span class="hero-orbit orbit-one" aria-hidden="true"></span><span class="hero-orbit orbit-two" aria-hidden="true"></span>
+    <div class="hero-content container">
+      <h1>用代码构建，<span>用文字沉淀。</span></h1>
+      <p>你好，我是 Timeless J，一个普通人。这里记录我的项目、文字、学习过程和一些日常思考。</p>
+      <SearchForm />
+    </div>
+  </section>
+
+  <div class="container home-content">
+    <section aria-labelledby="featured-projects">
+      <div class="section-heading"><div><h2 id="featured-projects">精选项目</h2><p>从产品想法到界面实现，点击切换项目，快速了解技术栈与构建思路。</p></div><a class="section-link" href="/projects">查看全部<Icon name="arrow" /></a></div>
+      <ProjectExplorer projects={featuredProjects} />
+    </section>
+
+    <section class="section writing-layout" aria-labelledby="latest-writing">
+      <div>
+        <div class="section-heading"><div><h2 id="latest-writing">最近更新</h2><p>记录解决问题的方法，也记录仍然存在的疑问。</p></div><a class="section-link" href="/blog">更多文章<Icon name="arrow" /></a></div>
+        <div class="article-list">{latestPosts.map((post) => <ArticleRow post={post} />)}</div>
+      </div>
+      <Skills />
+    </section>
+
+    <Contact />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: 64px 0 56px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 20% 30%, rgba(186,213,255,.34), transparent 30%), radial-gradient(circle at 82% 24%, rgba(158,235,230,.32), transparent 27%), linear-gradient(135deg,#eef4ff 0%,#f5f9ff 48%,#ecfaf9 100%); }
+  :global(html[data-theme="dark"]) .hero { background: radial-gradient(circle at 20% 30%, rgba(43,91,153,.25), transparent 30%), radial-gradient(circle at 82% 24%, rgba(31,113,113,.2), transparent 27%), linear-gradient(135deg,#131f31,#111b2a 55%,#11272d); }
+  .hero::before { content: ""; position: absolute; inset: 0; opacity: .32; background-image: linear-gradient(rgba(22,119,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,119,255,.07) 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom,black,transparent 85%); pointer-events: none; }
+  .hero-orbit { position: absolute; width: 126px; height: 126px; border: 1px solid rgba(22,119,255,.14); border-radius: 50%; color: rgba(22,119,255,.22); }
+  .hero-orbit::after { content: ""; position: absolute; inset: 22px; border: 1px solid currentColor; border-radius: 50%; }
+  .orbit-one { left: 7%; top: 90px; transform: rotate(-18deg); }
+  .orbit-two { right: 8%; bottom: 30px; width: 86px; height: 86px; }
+  .hero-content { position: relative; z-index: 1; max-width: 850px; text-align: center; }
+  h1 { margin: 0; font-size: clamp(34px,4.2vw,54px); line-height: 1.2; letter-spacing: -.04em; font-weight: 800; }
+  h1 span { color: #0965d8; }
+  :global(html[data-theme="dark"]) h1 span { color: #80b7ff; }
+  .hero-content > p { max-width: 640px; margin: 18px auto 28px; color: var(--muted); font-size: 17px; }
+  .home-content { padding-top: 48px; }
+  .writing-layout { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(280px,.8fr); gap: 24px; align-items: start; }
+  .article-list { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+  @media (max-width: 860px) { .writing-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .hero { padding: 48px 0 42px; } .hero-content > p { margin: 14px auto 24px; font-size: 15px; } .home-content { padding-top: 32px; } }
+</style>

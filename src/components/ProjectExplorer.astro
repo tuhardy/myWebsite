@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props { projects: CollectionEntry<'projects'>[]; }
+const { projects } = Astro.props;
+---
+<div class="project-explorer" data-project-explorer>
+  <div class="project-tabs" role="tablist" aria-label="精选项目列表">
+    {projects.map((project, index) => (
+      <button class="project-tab" id={`tab-${project.id}`} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`panel-${project.id}`} tabindex={index === 0 ? 0 : -1} data-project-tab={project.id}>
+        <span class="tab-index">{String(index + 1).padStart(2, '0')}</span>
+        <span class="tab-copy"><strong>{project.data.title}</strong><small>{project.data.category} · {project.data.tags[0]}</small></span>
+        <Icon name="arrow" size={16} />
+      </button>
+    ))}
+  </div>
+  <div class="project-panels">
+    {projects.map((project, index) => (
+      <article class="project-panel" id={`panel-${project.id}`} role="tabpanel" aria-labelledby={`tab-${project.id}`} data-project-panel={project.id} hidden={index !== 0}>
+        <a class="project-scene" href={`/projects/${project.id}/`} aria-label={`查看${project.data.title}项目详情`}><ProjectVisual variant={project.data.visual} title={project.data.title} /></a>
+        <div class="project-info">
+          <div class="project-info-top"><h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3><span class="project-year">{project.data.year}</span></div>
+          <p>{project.data.description}</p>
+          <div class="tags">{project.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          <a class="case-link" href={`/projects/${project.id}/`}>查看实现思路<Icon name="arrow" size={16} /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .project-explorer { display: grid; grid-template-columns: 310px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .project-tabs { display: flex; flex-direction: column; padding: 12px; border-right: 1px solid var(--line); background: var(--surface-soft); }
+  .project-tab { display: grid; grid-template-columns: 32px minmax(0, 1fr) 18px; gap: 12px; align-items: center; width: 100%; padding: 19px 15px; border: 1px solid transparent; border-radius: 12px; background: transparent; text-align: left; transition: background .2s, border-color .2s; }
+  .project-tab + .project-tab { margin-top: 5px; }
+  .project-tab:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .project-tab[aria-selected="true"] { border-color: var(--line); background: var(--surface); box-shadow: 0 5px 14px rgba(34,66,105,.06); }
+  .tab-index { color: var(--faint); font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .project-tab[aria-selected="true"] .tab-index, .project-tab[aria-selected="true"] > svg { color: var(--blue); }
+  .tab-copy strong { display: block; margin-bottom: 3px; font-size: 15px; }
+  .tab-copy small { display: block; color: var(--muted); font-size: 12px; }
+  .project-tab > svg { color: var(--faint); }
+  .project-panels { min-width: 0; }
+  .project-panel { padding: 26px; animation: panel-in .35s cubic-bezier(.16,1,.3,1); }
+  .project-scene { display: block; overflow: hidden; aspect-ratio: 16 / 8.6; border-radius: 12px; background: var(--blue-soft); }
+  .project-scene :global(svg) { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+  .project-scene:hover :global(svg) { transform: scale(1.02); }
+  .project-info { padding-top: 22px; }
+  .project-info-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+  .project-info h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
+  .project-info h3 a:hover { color: var(--blue); }
+  .project-year { color: var(--faint); font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .project-info > p { max-width: 650px; margin: 9px 0 15px; color: var(--muted); font-size: 14px; }
+  .case-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 19px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--blue); font-size: 13px; font-weight: 650; }
+  .case-link:hover { text-decoration: underline; }
+  @keyframes panel-in { from { opacity: .5; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  :global(html:not(.js)) .project-tabs { display: none; }
+  :global(html:not(.js)) .project-explorer { grid-template-columns: 1fr; }
+  :global(html:not(.js)) .project-panel[hidden] { display: block !important; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .project-explorer { grid-template-columns: 250px minmax(0,1fr); } .project-tab { padding-inline: 11px; } }
+  @media (max-width: 720px) {
+    .project-explorer { grid-template-columns: 1fr; }
+    .project-tabs { flex-direction: row; overflow-x: auto; padding: 9px; border-right: 0; border-bottom: 1px solid var(--line); scroll-snap-type: x proximity; }
+    .project-tab { min-width: 205px; grid-template-columns: 24px minmax(0,1fr); padding: 13px 12px; scroll-snap-align: start; }
+    .project-tab + .project-tab { margin: 0 0 0 5px; }
+    .project-tab > svg { display: none; }
+    .project-panel { padding: 16px; }
+    .project-scene { aspect-ratio: 16 / 10; }
+    .project-info h3 { font-size: 20px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-explorer]').forEach((explorer) => {
+    const tabs = [...explorer.querySelectorAll<HTMLButtonElement>('[data-project-tab]')];
+    const panels = [...explorer.querySelectorAll<HTMLElement>('[data-project-panel]')];
+    const selectProject = (tab: HTMLButtonElement, moveFocus = false) => {
+      const id = tab.dataset.projectTab;
+      tabs.forEach((item) => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.projectPanel !== id; });
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (moveFocus) tab.focus({ preventScroll: true });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectProject(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (['ArrowRight', 'ArrowDown'].includes(event.key)) next = (index + 1) % tabs.length;
+        if (['ArrowLeft', 'ArrowUp'].includes(event.key)) next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        selectProject(tabs[next], true);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="页面未找到">
+  <section class="not-found narrow-container"><span class="not-found-code">404</span><h1>这个页面走丢了。</h1><p>链接可能已经改变，也可能内容尚未创建。你可以返回首页，或直接搜索项目与文章。</p><div class="not-found-actions"><a class="button" href="/">返回首页<Icon name="arrow" /></a><a class="button button-secondary" href="/search">全站搜索</a></div></section>
+</BaseLayout>
+<style>
+  .not-found { display: flex; min-height: 62vh; flex-direction: column; align-items: center; justify-content: center; padding-block: 70px; text-align: center; }
+  .not-found-code { color: var(--blue); font-family: var(--font-mono); font-size: clamp(70px,15vw,130px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+  h1 { margin: 22px 0 0; font-size: 32px; letter-spacing: -.03em; }
+  p { max-width: 520px; margin: 14px 0 26px; color: var(--muted); }
+  .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+</style>

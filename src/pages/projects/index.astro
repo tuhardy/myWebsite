@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Contact from '../../components/Contact.astro';
+import { getOrderedProjects } from '../../utils/content';
+
+const projects = await getOrderedProjects();
+const categories = ['全部', ...new Set(projects.map((project) => project.data.category))];
+---
+<BaseLayout title="项目" description="项目作品与实现思路。">
+  <PageHero title="项目" description="展示结果，也记录过程。每个项目都包含界面预览、技术栈和实现思路。" meta={`${projects.length} 个示例项目`} />
+  <div class="container projects-content">
+    <div class="filter-row" aria-label="项目分类">{categories.map((category, index) => <button class="filter-button" type="button" data-project-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}</div>
+    <p class="filter-status" id="project-filter-status" role="status" aria-live="polite"></p>
+    <div class="project-grid" id="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+    <div class="empty-state" id="project-empty" hidden><strong>这个分类暂时没有项目</strong>选择“全部”查看其他示例项目。</div>
+    <Contact />
+  </div>
+</BaseLayout>
+<style>
+  .projects-content { padding-top: 40px; }
+  .project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+  .filter-status { min-height: 22px; margin: -10px 0 12px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 960px) { .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 600px) { .projects-content { padding-top: 28px; } .project-grid { grid-template-columns: 1fr; gap: 16px; } }
+</style>
+<script>
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-project-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project-card]')];
+  const status = document.querySelector<HTMLElement>('#project-filter-status');
+  const empty = document.querySelector<HTMLElement>('#project-empty');
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.projectFilter;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    cards.forEach((card) => { card.hidden = filter !== '全部' && card.dataset.category !== filter; if (!card.hidden) visible++; });
+    if (status) status.textContent = filter === '全部' ? '' : `${filter}：${visible} 个项目`;
+    if (empty) empty.hidden = visible !== 0;
+  }));
+</script>

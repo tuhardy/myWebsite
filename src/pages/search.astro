@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="搜索" description="搜索个人网站中的项目和文章。">
+  <PageHero title="找到你感兴趣的内容" description="搜索项目、技术文章、分类或技术栈。输入时会即时显示结果。" />
+  <div class="narrow-container search-content">
+    <form class="search-form" id="search-page-form" role="search">
+      <Icon name="search" size={21} />
+      <input id="search-page-input" type="search" name="q" autocomplete="off" placeholder="例如：Astro、CSS、项目" aria-label="输入搜索关键词" />
+      <button class="button" type="submit">搜索</button>
+    </form>
+    <div class="filter-row" aria-label="搜索内容类型"><button class="filter-button" type="button" data-search-type="all" aria-pressed="true">全部</button><button class="filter-button" type="button" data-search-type="项目" aria-pressed="false">项目</button><button class="filter-button" type="button" data-search-type="博客" aria-pressed="false">博客</button></div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite">正在加载搜索索引…</p>
+    <div class="search-results" id="search-results"></div>
+    <div class="empty-state" id="search-empty" hidden><strong>没有找到匹配内容</strong><span id="empty-message">试试更短的关键词，或切换到“全部”。</span></div>
+    <div class="empty-state" id="search-error" hidden><strong>搜索索引暂时无法加载</strong>请检查网络后重试；项目与博客页面仍可直接浏览。<br /><button class="button retry-button" id="retry-search" type="button">重新加载</button></div>
+    <noscript><p class="empty-state">即时搜索需要 JavaScript。你仍然可以通过导航访问全部项目和博客。</p></noscript>
+  </div>
+</BaseLayout>
+<style>
+  .search-content { padding-top: 40px; }
+  .search-form { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .search-form:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb,var(--blue) 12%,transparent); }
+  .search-form > svg { flex: none; color: var(--faint); }
+  .search-form input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); }
+  .search-form input:focus-visible { outline: 0; }
+  .filter-row { margin-top: 20px; margin-bottom: 10px; }
+  .search-status { min-height: 24px; margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .search-results { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .search-results:empty { display: none; }
+  .search-results :global(.result-item) { display: grid; grid-template-columns: 58px minmax(0,1fr) auto; gap: 18px; align-items: center; padding: 21px 22px; border-bottom: 1px solid var(--line); }
+  .search-results :global(.result-item:last-child) { border-bottom: 0; }
+  .search-results :global(.result-item:hover) { background: var(--blue-soft); }
+  .search-results :global(.result-type) { width: fit-content; padding: 3px 8px; border-radius: 6px; background: var(--blue-soft); color: var(--blue); font-size: 12px; }
+  .search-results :global(.result-item h2) { margin: 0 0 4px; font-size: 16px; line-height: 1.5; }
+  .search-results :global(.result-item p) { margin: 0; color: var(--muted); font-size: 13px; }
+  .search-results :global(.result-action) { color: var(--blue); font-size: 12px; white-space: nowrap; }
+  .retry-button { margin-top: 18px; }
+  @media (max-width: 600px) { .search-content { padding-top: 28px; } .search-results :global(.result-item) { grid-template-columns: 48px minmax(0,1fr); gap: 10px 12px; padding: 18px 16px; } .search-results :global(.result-item p), .search-results :global(.result-action) { display: none; } }
+</style>
+<script>
+  type SearchItem = { type: '项目' | '博客'; title: string; description: string; category: string; url: string; keywords: string };
+  const input = document.querySelector<HTMLInputElement>('#search-page-input');
+  const form = document.querySelector<HTMLFormElement>('#search-page-form');
+  const results = document.querySelector<HTMLElement>('#search-results');
+  const status = document.querySelector<HTMLElement>('#search-status');
+  const empty = document.querySelector<HTMLElement>('#search-empty');
+  const error = document.querySelector<HTMLElement>('#search-error');
+  const typeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-search-type]')];
+  let items: SearchItem[] = [];
+  let activeType = 'all';
+  let loaded = false;
+  if (input) input.value = new URLSearchParams(location.search).get('q') ?? '';
+
+  const render = () => {
+    if (!loaded || !input || !results || !status || !empty || !error) return;
+    const query = input.value.trim().toLocaleLowerCase('zh-CN');
+    const matches = items.filter((item) => {
+      const matchesType = activeType === 'all' || item.type === activeType;
+      const haystack = `${item.title} ${item.description} ${item.category} ${item.keywords}`.toLocaleLowerCase('zh-CN');
+      return matchesType && (!query || haystack.includes(query));
+    });
+    results.replaceChildren(...matches.map((item) => {
+      const link = document.createElement('a'); link.className = 'result-item'; link.href = item.url;
+      const type = document.createElement('span'); type.className = 'result-type'; type.textContent = item.type;
+      const copy = document.createElement('div');
+      const title = document.createElement('h2'); title.textContent = item.title;
+      const description = document.createElement('p'); description.textContent = item.description;
+      copy.append(title, description);
+      const action = document.createElement('span'); action.className = 'result-action'; action.textContent = item.type === '项目' ? '查看项目' : '阅读文章';
+      link.append(type, copy, action); return link;
+    }));
+    status.textContent = query ? `找到 ${matches.length} 条与“${input.value.trim()}”相关的内容` : `共 ${matches.length} 条可浏览内容`;
+    empty.hidden = matches.length !== 0;
+    error.hidden = true;
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+    history.replaceState(null, '', `${url.pathname}${url.search}`);
+  };
+
+  const loadIndex = async () => {
+    if (status) status.textContent = '正在加载搜索索引…';
+    if (error) error.hidden = true;
+    try {
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      items = await response.json() as SearchItem[];
+      loaded = true;
+      render();
+    } catch {
+      loaded = false;
+      if (status) status.textContent = '';
+      if (results) results.replaceChildren();
+      if (empty) empty.hidden = true;
+      if (error) error.hidden = false;
+    }
+  };
+  input?.addEventListener('input', render);
+  form?.addEventListener('submit', (event) => { event.preventDefault(); render(); });
+  typeButtons.forEach((button) => button.addEventListener('click', () => { activeType = button.dataset.searchType ?? 'all'; typeButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button))); render(); }));
+  document.querySelector('#retry-search')?.addEventListener('click', loadIndex);
+  loadIndex();
+</script>

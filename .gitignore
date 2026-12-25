@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.impeccable/hook.cache.json
+.vercel/
+.netlify/
+*.log
+.DS_Store
