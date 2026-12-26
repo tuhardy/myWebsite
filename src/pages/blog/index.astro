@@ -9,7 +9,7 @@ const posts = await getPublishedPosts();
 const categories = ['全部', ...new Set(posts.map((post) => post.data.category))];
 ---
 <BaseLayout title="博客" description="前端工程、设计交互与学习笔记。">
-  <PageHero title="写作与笔记" description="少而持续地记录，把踩过的坑整理成下次可以复用的方法。" meta={`${posts.length} 篇示例文章`} />
+  <PageHero title="写作与笔记" description="少而持续地记录，把踩过的坑整理成下次可以复用的方法。" meta={`${posts.length} 篇文章`} />
   <div class="narrow-container blog-content">
     <div class="filter-row" aria-label="文章分类">{categories.map((category, index) => <button class="filter-button" type="button" data-blog-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}</div>
     <p class="filter-status" id="blog-filter-status" role="status" aria-live="polite"></p>

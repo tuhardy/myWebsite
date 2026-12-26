@@ -2,6 +2,8 @@ node_modules/
 dist/
 .astro/
 .impeccable/hook.cache.json
+# 音乐公开发行授权确认前，MV 媒体仅供本地预览，不提交到仓库。
+public/media/laoshan/
 .vercel/
 .netlify/
 *.log

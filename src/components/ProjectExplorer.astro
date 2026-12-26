@@ -19,7 +19,7 @@ const { projects } = Astro.props;
   <div class="project-panels">
     {projects.map((project, index) => (
       <article class="project-panel" id={`panel-${project.id}`} role="tabpanel" aria-labelledby={`tab-${project.id}`} data-project-panel={project.id} hidden={index !== 0}>
-        <a class="project-scene" href={`/projects/${project.id}/`} aria-label={`查看${project.data.title}项目详情`}><ProjectVisual variant={project.data.visual} title={project.data.title} /></a>
+        <a class="project-scene" href={`/projects/${project.id}/`} aria-label={`查看${project.data.title}项目详情`}><ProjectVisual variant={project.data.visual} title={project.data.title} cover={project.data.cover} coverAlt={project.data.coverAlt} /></a>
         <div class="project-info">
           <div class="project-info-top"><h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3><span class="project-year">{project.data.year}</span></div>
           <p>{project.data.description}</p>
@@ -46,8 +46,8 @@ const { projects } = Astro.props;
   .project-panels { min-width: 0; }
   .project-panel { padding: 26px; animation: panel-in .35s cubic-bezier(.16,1,.3,1); }
   .project-scene { display: block; overflow: hidden; aspect-ratio: 16 / 8.6; border-radius: 12px; background: var(--blue-soft); }
-  .project-scene :global(svg) { transition: transform .45s cubic-bezier(.16,1,.3,1); }
-  .project-scene:hover :global(svg) { transform: scale(1.02); }
+  .project-scene :global(svg), .project-scene :global(img) { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+  .project-scene:hover :global(svg), .project-scene:hover :global(img) { transform: scale(1.02); }
   .project-info { padding-top: 22px; }
   .project-info-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
   .project-info h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; }

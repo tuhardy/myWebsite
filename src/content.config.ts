@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const blog = defineCollection({
@@ -8,7 +8,7 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.enum(['前端工程', '设计交互', '学习笔记']),
+    category: z.enum(['前端工程', '设计交互', '学习笔记', '创作复盘']),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
@@ -20,9 +20,14 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     year: z.number().int(),
-    category: z.enum(['Web 应用', '效率工具', '创意实验']),
+    category: z.enum(['Web 应用', '效率工具', '创意实验', '影像创作']),
     tags: z.array(z.string()),
     visual: z.enum(['flow', 'mark', 'motion', 'shelf']),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    caseStudy: z.enum(['laoshan']).optional(),
+    relatedPost: reference('blog').optional(),
+    draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     order: z.number().int().default(99),
     repository: z.string().url().optional(),

@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; src: string; poster: string; label: string; duration: string; eager?: boolean; }
+const { id, title, src, poster, label, duration, eager = false } = Astro.props;
+---
+<figure class="video-figure" id={id} data-video-player>
+  <div class="video-shell">
+    <img class="video-poster" src={poster} alt={`${title}的视频画面`} loading={eager ? 'eager' : 'lazy'} decoding="async" data-poster-image />
+    <div class="poster-shade" data-poster-shade></div>
+    <div class="video-label"><span>{label}</span><span>{duration}</span></div>
+    <button class="play-button" type="button" data-play aria-label={`播放${title}`}>
+      <span class="play-icon"><Icon name="play" size={24} /></span>
+      <span class="play-copy"><strong>播放{label}</strong><small>点击后加载 · 不会自动播放声音</small></span>
+    </button>
+    <video data-video data-src={src} controls playsinline preload="none" aria-label={title} hidden></video>
+    <p class="video-status" data-video-status role="status" aria-live="polite"></p>
+  </div>
+  <figcaption><span>{title}</span><a href={src} target="_blank" rel="noreferrer">直接打开视频文件</a></figcaption>
+</figure>
+<style>
+  .video-figure { min-width: 0; margin: 0; }
+  .video-shell { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid #252923; border-radius: var(--radius-md); background: #171a17; box-shadow: var(--shadow-md); }
+  .video-poster, video { width: 100%; height: 100%; object-fit: cover; }
+  .poster-shade { position: absolute; inset: 0; background: linear-gradient(to bottom,rgba(10,13,11,.28),transparent 35%,rgba(10,13,11,.55)); pointer-events: none; }
+  .video-label { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 16px; color: #ffffff; font-size: 12px; text-shadow: 0 1px 5px #000; }
+  .video-label span:first-child { padding: 5px 10px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(15,20,16,.7); }
+  .video-label span:last-child { padding-block: 5px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .play-button { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 14px; padding: 12px 19px 12px 12px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: #f8f5eb; color: #171a17; box-shadow: 0 10px 28px rgba(0,0,0,.25); transform: translate(-50%,-50%); text-align: left; transition: transform .2s,box-shadow .2s; }
+  .play-button:hover { transform: translate(-50%,-50%) scale(1.025); box-shadow: 0 14px 34px rgba(0,0,0,.3); }
+  .play-icon { width: 46px; height: 46px; display: grid; place-items: center; flex: none; border-radius: 50%; background: #a72d2a; color: #ffffff; }
+  .play-copy strong, .play-copy small { display: block; white-space: nowrap; }
+  .play-copy strong { font-size: 14px; }
+  .play-copy small { margin-top: 1px; color: #4c554d; font-size: 11px; }
+  .is-active .video-poster, .is-active .poster-shade, .is-active .video-label, .is-active .play-button { display: none; }
+  .is-active video { display: block; }
+  .video-status { position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; color: #ffffff; font-size: 12px; text-align: center; text-shadow: 0 1px 5px #000; pointer-events: none; }
+  .video-status:empty { display: none; }
+  figcaption { display: flex; justify-content: space-between; gap: 18px; margin-top: 11px; color: var(--muted); font-size: 12px; }
+  figcaption a { flex: none; color: var(--blue); }
+  figcaption a:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    .video-label { top: 12px; left: 12px; right: 12px; }
+    .play-button { gap: 9px; padding: 8px 14px 8px 8px; }
+    .play-icon { width: 38px; height: 38px; }
+    .play-copy small { display: none; }
+    figcaption { display: block; } figcaption a { display: inline-block; margin-top: 4px; }
+  }
+</style>
+<script>
+  const players = [...document.querySelectorAll<HTMLElement>('[data-video-player]')];
+  players.forEach((player) => {
+    const button = player.querySelector<HTMLButtonElement>('[data-play]');
+    const video = player.querySelector<HTMLVideoElement>('[data-video]');
+    const status = player.querySelector<HTMLElement>('[data-video-status]');
+    if (!button || !video || !status) return;
+
+    const pauseOthers = () => {
+      players.forEach((other) => {
+        const otherVideo = other.querySelector<HTMLVideoElement>('[data-video]');
+        if (other !== player && otherVideo && !otherVideo.paused) otherVideo.pause();
+      });
+    };
+    const start = async () => {
+      pauseOthers();
+      button.disabled = true;
+      status.textContent = '正在加载视频…';
+      player.classList.add('is-active');
+      video.hidden = false;
+      if (!video.getAttribute('src')) {
+        video.src = video.dataset.src ?? '';
+        video.load();
+      }
+      try { await video.play(); }
+      catch { status.textContent = '视频已准备，请使用播放器控制按钮开始播放。'; }
+      finally { button.disabled = false; }
+    };
+    button.addEventListener('click', start);
+    video.addEventListener('play', pauseOthers);
+    video.addEventListener('playing', () => { status.textContent = ''; });
+    video.addEventListener('waiting', () => { status.textContent = '正在缓冲…'; });
+    video.addEventListener('error', () => {
+      player.classList.remove('is-active');
+      video.hidden = true;
+      video.removeAttribute('src');
+      status.textContent = '视频加载失败。请重试，或使用下方“直接打开视频文件”。';
+      button.disabled = false;
+    });
+  });
+</script>

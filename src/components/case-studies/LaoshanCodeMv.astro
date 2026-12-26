@@ -1,0 +1,196 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import CaseFigure from '../CaseFigure.astro';
+import VideoPlayer from '../VideoPlayer.astro';
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const media = '/media/laoshan';
+const retrospective = project.data.relatedPost ? `/blog/${project.data.relatedPost.id}/` : '/blog/';
+---
+<article class="mv-case">
+  <header class="case-hero container">
+    <a class="back-link" href="/projects"><Icon name="arrow" size={16} />返回项目列表</a>
+    <h1>{project.data.title}</h1>
+    <p>{project.data.description}</p>
+    <div class="tags">{project.data.tags.map((tag) => <span class="tag">{tag}</span>)}{project.data.draft && <span class="tag draft-tag">本地草稿</span>}</div>
+  </header>
+
+  <section class="screening container" id="watch" aria-label="观看最终成片">
+    <VideoPlayer id="final-film" title="《崂山道士·说唱学仙》中等动态最终版" src={`${media}/video/final.mp4`} poster={`${media}/images/poster.webp`} label="最终成片" duration="03:45" eager={true} />
+    <ul class="work-facts" aria-label="作品事实">
+      <li>原生 1920×1080 / 30fps</li><li>225.7 秒 · 6772 帧</li><li>Node.js / SVG / Chrome / FFmpeg</li><li>31 个新增逐句动作事件</li>
+    </ul>
+  </section>
+
+  <nav class="chapter-nav container" aria-label="制作过程章节">
+    <strong>创作过程</strong>
+    <a href="#directions">视觉探索</a><a href="#identity">歌曲样片</a><a href="#timeline">确定性时间轴</a><a href="#opening">开场纠错</a><a href="#actions">动作改造</a><a href="#acceptance">最终验收</a>
+  </nav>
+
+  <details class="collaboration-note container">
+    <summary>AI 与我分别做了什么</summary>
+    <p>我负责提出创意方向、拆解歌曲事件、逐轮审查样片、指出问题并决定是否返工；AI 辅助生成与修改代码、探索视觉表达和整理实现路径。这不是“一句提示词自动出片”，而是多轮导演式反馈、代码修改和验收共同完成的作品。</p>
+    <p>具体模型名称与完整提示记录未随当前交付包提供，本页不补造这些信息。</p>
+  </details>
+  <p class="rights-note container">当前为本地预览。音乐及原 MV 相关权利需在公开发布前另行确认；本页草稿不代表已取得公开传播授权。</p>
+
+  <div class="process container" id="process">
+    <section class="process-chapter" id="directions" aria-labelledby="directions-title">
+      <div class="chapter-heading"><span>01</span><div><h2 id="directions-title">先探索，再否定</h2><p>风格可以复用，歌曲身份不能。</p></div></div>
+      <div class="chapter-layout">
+        <div class="chapter-copy">
+          <dl><div><dt>问题</dt><dd>四种方向各有形式，但“修炼、突破、成长”的抽象隐喻换一首歌也可能成立。</dd></div><div><dt>决定</dt><dd>停止继续堆材质和转场，保留纸白、墨黑、朱砂红与木刻语言，转向歌词中的具体人物、地点和动作。</dd></div><div><dt>修正</dt><dd>把登山路、三清观录歌、身体穿墙和随手招月列为需要优先验证的歌曲事件。</dd></div><div><dt>验证</dt><dd>下一轮不再只问“好不好看”，而是问“不看标题，能不能认出这首歌”。</dd></div></dl>
+          <a class="chapter-link" href={`${retrospective}#一最初的问题不是画什么而是为什么属于这首歌`}>阅读这一阶段的完整记录<Icon name="arrow" size={15} /></a>
+        </div>
+        <CaseFigure src={`${media}/images/directions.webp`} alt="仙术不包会、旁边有门、金痕和错版成仙四种早期视觉方向" caption="四种早期视觉探索。只有《仙术不包会》做成完整实验片，其余主要是封面与关键样段。" />
+      </div>
+    </section>
+
+    <section class="process-chapter" id="identity" aria-labelledby="identity-title">
+      <div class="chapter-heading"><span>02</span><div><h2 id="identity-title">先做 30 秒样片，再扩展全曲</h2><p>先证明画面属于这首歌，再投入完整渲染。</p></div></div>
+      <div class="chapter-layout">
+        <div class="chapter-copy">
+          <dl><div><dt>问题</dt><dd>直接制作全曲会放大方向错误，让返工成本成倍增加。</dd></div><div><dt>决定</dt><dd>选择原曲 29–59 秒，连续验证登山、三清观录歌、实体穿墙和随手招月四个专属事件。</dd></div><div><dt>修正</dt><dd>样片通过后立即保存独立源码、视频副本和哈希；后续版本在新文件中开发，不覆盖批准基线。</dd></div><div><dt>验证</dt><dd>先批准歌曲身份，再进入全曲。后续修改使用样片、源码和哈希做回归依据。</dd></div></dl>
+          <p class="time-note">样片 00:00 对应原曲约 00:29，不要将截短片时间误认为原片时间。</p>
+        </div>
+        <VideoPlayer eager={true} id="identity-film" title="29–59 秒歌曲身份批准样片" src={`${media}/video/identity-sample.mp4`} poster={`${media}/images/identity-sample.webp`} label="歌曲身份样片" duration="00:30" />
+      </div>
+    </section>
+
+    <section class="process-chapter" id="timeline" aria-labelledby="timeline-title">
+      <div class="chapter-heading"><span>03</span><div><h2 id="timeline-title">把全曲变成可重渲的时间轴</h2><p>BPM 负责力度，字幕锚点负责显示时间，两者不能互相代替。</p></div></div>
+      <div class="chapter-layout">
+        <div class="chapter-copy">
+          <dl><div><dt>问题</dt><dd>平均分配副歌会漏首句、提前切场；字幕还可能被运镜和场景淡变二次影响。</dd></div><div><dt>决定</dt><dd>每帧只由全局帧号、场景参数和已保存数据决定；音频特征与字幕显示区间分开维护。</dd></div><div><dt>修正</dt><dd>补回首句并保留下一句前的空白；字幕从世界相机与整场透明度中解耦，缓存身份包含源码、分析数据和输出规格。</dd></div><div><dt>验证</dt><dd>任意时间可单独重渲，中断只补缺失帧；项目记录中的 65 项文字锚点校验全部通过。</dd></div></dl>
+        </div>
+        <div>
+          <ol class="render-pipeline" aria-label="代码动画渲染链路"><li><strong>Node.js</strong><span>计算全局帧号、场景与动作</span></li><li><strong>SVG</strong><span>生成当前帧的完整画面</span></li><li><strong>Chrome Headless</strong><span>解析并截图每一帧</span></li><li><strong>FFmpeg</strong><span>合成 H.264 / AAC 视频</span></li></ol>
+          <div class="timeline-figure"><CaseFigure src={`${media}/images/full-timeline.webp`} alt="完整歌曲锚点版的全片场景联系图" caption="完整歌曲锚点版联系图。它是重要的全曲半成品，不是最终中等动态版。" /></div>
+        </div>
+      </div>
+      <details class="technical-detail"><summary>查看帧计算与验证边界</summary><pre><code>const first = Math.round(start * FPS);
+const globalFrame = first + i;
+// 同一全局帧只依赖已保存的数据与固定 seed</code></pre><p>字幕锚点来自原 MV 内嵌字幕，只表示显示起止，不是逐字发声、逐字口型或完整歌词转写。</p></details>
+    </section>
+
+    <section class="process-chapter" id="opening" aria-labelledby="opening-title">
+      <div class="chapter-heading"><span>04</span><div><h2 id="opening-title">编号错了，画面也会做错</h2><p>C 是招月，E 是三清观录音反差；需求的名称也是接口。</p></div></div>
+      <div class="chapter-intro">
+        <dl><div><dt>问题</dt><dd>制作中曾把“招月开场”误标为 E，但真正的 E 应该是木偶念咒、匹配切现代录音台、接麦 Flow 与韵脚金币。</dd></div><div><dt>决定</dt><dd>让截图、编号和动作描述重新对齐；保留 C 为独立方案，另做真正的 E，而不是只修改文件名。</dd></div><div><dt>修正</dt><dd>C 调整手腕牵引线、人物描边与推镜速度；E 独立实现，再从源码重渲原生 1080p 合入全曲。</dd></div><div><dt>验证</dt><dd>分别核对 C 的月亮回天空与山路接点，以及 E 的 0–8 秒匹配切和 8–29 秒录音台淡出。</dd></div></dl>
+      </div>
+      <div class="opening-grid"><CaseFigure src={`${media}/images/opening-c.webp`} alt="C 招月开场的月光、抬腕牵引和片名变化联系图" caption="C · 招月开场：月光出现、抬腕牵引、月面转片名，再回到山路。" /><CaseFigure src={`${media}/images/opening-e.webp`} alt="E 录音反差开场的木偶舞台、现代录音台与韵脚金币联系图" caption="E · 录音反差：木偶念咒匹配切到现代录音台，再接麦与韵脚金币。" /></div>
+    </section>
+
+    <section class="process-chapter" id="actions" aria-labelledby="actions-title">
+      <div class="chapter-heading"><span>05</span><div><h2 id="actions-title">中等动态，不是统一加大幅度</h2><p>动作必须有对象、有接触、有结果。</p></div></div>
+      <div class="chapter-layout">
+        <div class="chapter-copy">
+          <dl><div><dt>问题</dt><dd>人物虽然在 nod、flow、sway，但很多歌词事件并没有真正发生；酒席还存在杯沿有缝、手被遮挡和递麦未交接。</dd></div><div><dt>决定</dt><dd>把验收标准改为“动作→接触→结果”，不靠运动模糊或粒子掩盖几何问题。</dd></div><div><dt>修正</dt><dd>手碰石头后显金、麦克风擦黑为白；酒席重新调整盘底、杯沿、手腕、握持与四位宾客的位置。山水 18.36 秒拆成 14 个逐句事件。</dd></div><div><dt>验证</dt><dd>连续样片配合动作前、接触中和结果后画面检查。联系图用于定位，连续动作仍以视频审查为准。</dd></div></dl>
+        </div>
+        <CaseFigure src={`${media}/images/action-gold.webp`} alt="点石显金和麦克风擦黑为白的连续审查画面" caption="36–39 秒连续审查：手部接触、显金、麦克风擦除，以及随后保留的穿墙接点。" />
+      </div>
+      <div class="process-videos">
+        <details><summary>播放酒席接触修正样片 <span>00:08</span></summary><VideoPlayer eager={true} id="banquet-film" title="酒席段美食、碰杯、递麦与宾客模仿修正样片" src={`${media}/video/banquet.mp4`} poster={`${media}/images/banquet-contact.webp`} label="酒席修正样片" duration="00:08" /></details>
+        <details><summary>播放山水逐句改造样片 <span>00:18</span></summary><VideoPlayer eager={true} id="landscape-film" title="山水段划桨、音乐修复、砝码交换与 HARDCORE 落印样片" src={`${media}/video/landscape.mp4`} poster={`${media}/images/landscape-contact.webp`} label="山水改造样片" duration="00:18" /></details>
+      </div>
+      <details class="evidence-details"><summary>查看声音旅程的另外两组连续证据</summary><div class="opening-grid"><CaseFigure src={`${media}/images/action-mouth.webp`} alt="字句从嘴里吐出并滑入耳朵的连续审查帧" caption="字句离嘴、入耳：检查动作是否真正开始并到达目标。" /><CaseFigure src={`${media}/images/action-body.webp`} alt="身体传播、触感线与轮廓合一的连续审查帧" caption="身体、触感与自己：检查传播路径与轮廓合一的顺序。" /></div></details>
+    </section>
+
+    <section class="process-chapter" id="acceptance" aria-labelledby="acceptance-title">
+      <div class="chapter-heading"><span>06</span><div><h2 id="acceptance-title">渲染结束，不等于制作结束</h2><p>最后一章不是展示参数，而是说明作品怎样被验证。</p></div></div>
+      <div class="chapter-layout">
+        <div class="chapter-copy">
+          <dl><div><dt>问题</dt><dd>长片可能出现缓存混版、分段接缝、音轨偏移、色彩标签错误，也可能把局部通过误写成整片通过。</dd></div><div><dt>决定</dt><dd>分段只连接视频流，再统一封装一次完整音轨；从源码原生渲染 1080p，并同时校验像素矩阵和码流色彩标签。</dd></div><div><dt>修正</dt><dd>缓存只复用匹配源码哈希的帧，源文件、锚点文件与最终视频分别保存 SHA-256，历史版本不混称最终成片。</dd></div><div><dt>验证</dt><dd>项目记录包含完整解码、全片联系图、65 项文字锚点、拼接检查和 9 处音频窗口互相关；该次独立整片审查为 APPROVED。</dd></div></dl>
+          <p class="time-note">这些结论来自项目记录的该次验收。抽帧与波形验证不等于全片实时观看，也不是公开平台评价。</p>
+        </div>
+        <CaseFigure src={`${media}/images/final-contact.webp`} alt="最终中等动态版全片联系图" caption="最终中等动态版全片联系图。最终采用版只对应 laoshan-dense-final.mp4。" />
+      </div>
+    </section>
+  </div>
+
+  <section class="retrospective-cta container" aria-labelledby="retrospective-title">
+    <div><h2 id="retrospective-title">六章之外，还有完整的制作记录。</h2><p>工程故障、历史版本、可复用 Skills 和“如果重做会更早做的五件事”，都整理在独立复盘中。</p></div>
+    <div class="cta-actions"><a class="button" href={retrospective}>阅读完整制作复盘<Icon name="arrow" size={17} /></a><a class="button button-secondary" href="#watch">回到最终成片</a></div>
+  </section>
+</article>
+
+<style>
+  .case-hero { position: relative; padding-top: 34px; text-align: center; }
+  .back-link { position: absolute; top: 34px; left: 0; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+  .back-link svg { transform: rotate(180deg); }
+  .back-link:hover { color: var(--blue); }
+  h1 { max-width: 950px; margin: 20px auto 0; font-size: clamp(36px,5vw,54px); line-height: 1.2; letter-spacing: -.04em; }
+  .case-hero > p { max-width: 680px; margin: 17px auto 20px; color: var(--muted); }
+  .case-hero .tags { justify-content: center; }
+  .draft-tag { border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+  .screening { width: min(800px, calc(100% - 28px)); padding-top: 34px; }
+  .work-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 20px 0 0; padding: 0; color: var(--muted); font-size: 12px; list-style: none; }
+  .work-facts li { display: inline-flex; align-items: center; gap: 8px; }
+  .work-facts li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+  .collaboration-note { max-width: 820px; margin: 26px auto 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .collaboration-note summary { color: var(--text); font-size: 14px; font-weight: 650; cursor: pointer; }
+  .collaboration-note p { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+  .rights-note { max-width: 820px; margin: 14px auto 0; color: var(--faint); font-size: 12px; text-align: center; }
+  .chapter-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin-top: 24px; padding-block: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; }
+  .chapter-nav strong { margin-right: 8px; }
+  .chapter-nav a { color: var(--muted); }
+  .chapter-nav a:hover { color: var(--blue); }
+  .process-chapter { padding-block: 64px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+  .chapter-heading { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 16px; align-items: start; margin-bottom: 34px; }
+  .chapter-heading > span { padding-top: 8px; color: var(--blue); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .chapter-heading h2 { margin: 0; font-size: clamp(27px,3.5vw,36px); line-height: 1.3; letter-spacing: -.035em; }
+  .chapter-heading p { margin: 7px 0 0; color: var(--muted); font-size: 15px; }
+  .chapter-layout { display: grid; grid-template-columns: minmax(270px,.75fr) minmax(0,1.5fr); gap: 38px; align-items: start; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; padding-block: 13px; border-top: 1px solid var(--line); }
+  dl > div:first-child { padding-top: 0; border-top: 0; }
+  dt { color: var(--blue); font-size: 12px; font-weight: 650; }
+  dd { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .chapter-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; color: var(--blue); font-size: 13px; }
+  .chapter-link:hover { text-decoration: underline; }
+  .time-note { margin: 20px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: 12px; }
+  .render-pipeline { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; margin: 0 0 24px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); list-style: none; }
+  .render-pipeline li { padding: 16px 13px; border-right: 1px solid var(--line); }
+  .render-pipeline li:last-child { border-right: 0; }
+  .render-pipeline strong, .render-pipeline span { display: block; }
+  .render-pipeline strong { font-size: 12px; }
+  .render-pipeline span { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .timeline-figure { margin-top: 18px; }
+  .technical-detail, .evidence-details { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .technical-detail summary, .evidence-details summary { color: var(--blue); font-size: 13px; font-weight: 650; cursor: pointer; }
+  .technical-detail pre { overflow-x: auto; padding: 18px; border-radius: 10px; background: var(--code-bg); color: var(--text); font-family: var(--font-mono); font-size: 12px; }
+  .technical-detail p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+  .chapter-intro { max-width: 850px; margin-bottom: 30px; }
+  .opening-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+  .process-videos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 30px; }
+  .process-videos details { min-width: 0; }
+  .process-videos summary { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 14px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; }
+  .process-videos summary:hover { border-color: var(--blue); color: var(--blue); }
+  .process-videos summary span { color: var(--faint); font-family: var(--font-mono); }
+  .evidence-details .opening-grid { margin-top: 22px; }
+  .retrospective-cta { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 32px; align-items: center; margin-top: 64px; padding: 32px 36px; border: 1px solid color-mix(in srgb,var(--blue) 16%,var(--line)); border-radius: var(--radius-lg); background: var(--blue-soft); }
+  .retrospective-cta h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.025em; }
+  .retrospective-cta p { max-width: 650px; margin: 0; color: var(--muted); font-size: 14px; }
+  .cta-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 900px) { .chapter-layout { grid-template-columns: minmax(230px,.8fr) minmax(0,1.2fr); gap: 26px; } .render-pipeline { grid-template-columns: repeat(2,1fr); } .render-pipeline li:nth-child(2) { border-right: 0; } .render-pipeline li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 720px) {
+    .case-hero { padding-top: 24px; }
+    .case-hero .back-link { position: static; display: flex; width: fit-content; }
+    h1 { margin-top: 30px; text-align: left; }
+    .case-hero > p { text-align: left; }
+    .case-hero .tags { justify-content: flex-start; }
+    .screening { padding-top: 26px; }
+    .work-facts { justify-content: flex-start; gap: 6px 14px; }
+    .chapter-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-top: 24px; }
+    .chapter-nav > * { flex: none; }
+    .process-chapter { padding-block: 46px; }
+    .chapter-layout, .opening-grid, .process-videos, .retrospective-cta { grid-template-columns: 1fr; }
+    .chapter-layout { gap: 28px; }
+    .chapter-copy { max-width: 680px; }
+    .retrospective-cta { padding: 25px; }
+    .cta-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 560px) { .chapter-heading { grid-template-columns: 30px minmax(0,1fr); gap: 10px; } .chapter-heading > span { padding-top: 6px; } .render-pipeline { grid-template-columns: 1fr; } .render-pipeline li { border-right: 0; border-bottom: 1px solid var(--line); } .render-pipeline li:last-child { border-bottom: 0; } .render-pipeline li:nth-child(2) { border-bottom: 1px solid var(--line); } }
+</style>

@@ -11,6 +11,24 @@
 
 不依赖客户端 UI 框架、数据库或 CMS。
 
+## 本地预览《崂山道士》代码动画 MV
+
+这是一个真实视频项目的草稿案例，采用“作品页＋制作复盘”双页结构：
+
+- `/projects/laoshan-code-mv/`：最终成片与六章制作过程
+- `/blog/laoshan-code-mv-retrospective/`：完整十章制作复盘
+
+准备本地媒体并启动开发服务器：
+
+```bash
+node scripts/prepare-laoshan-media.mjs --source "C:\Users\EDY\Desktop\lsds"
+npm run dev
+```
+
+媒体脚本只读取指定目录，生成 WebP 图片并复制最终成片与三支关键样片到 `public/media/laoshan/`。该目录已被 Git 忽略，脚本同时写入 `provenance.json` 记录每项素材的来源和处理方式。
+
+**授权边界：**两个内容文件均为 `draft: true`，开发服务器可见，生产构建排除其页面与搜索条目。但 Astro 会原样复制 `public/` 中的媒体，草稿不是访问控制；当前构建产物不能直接部署。确认音乐及公开发行授权、制作正式 Web 视频并选择托管方式后，再调整草稿和媒体策略。
+
 ## 本地运行
 
 ```bash
@@ -34,7 +52,7 @@ npm run preview # 本地预览构建结果
 src/data/site.ts
 ```
 
-当前姓名、邮箱、项目和文章都是示例，部署前请替换。`src/data/site.ts` 中的 `isExampleContent` 控制页脚的示例提示。
+站点名称已确认为 Timeless J。邮箱、GitHub 和部分旧项目/文章仍是占位内容；崂山 MV 是真实项目的本地草稿。`src/data/site.ts` 中的 `isExampleContent` 控制页脚的示例提示。
 
 ## 新增博客
 

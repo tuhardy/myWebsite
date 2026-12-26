@@ -1,9 +1,10 @@
 ---
-interface Props { variant: 'flow' | 'mark' | 'motion' | 'shelf'; title: string; }
-const { variant, title } = Astro.props;
+interface Props { variant: 'flow' | 'mark' | 'motion' | 'shelf'; title: string; cover?: string; coverAlt?: string; }
+const { variant, title, cover, coverAlt } = Astro.props;
 ---
 <div class={`project-visual visual-${variant}`}>
-  <svg viewBox="0 0 720 380" role="img" aria-label={`${title}的界面概念插画`} preserveAspectRatio="xMidYMid slice">
+  {cover ? <img class="real-cover" src={cover} alt={coverAlt ?? `${title}项目封面`} loading="lazy" decoding="async" /> : null}
+  {!cover && <svg viewBox="0 0 720 380" role="img" aria-label={`${title}的界面概念插画`} preserveAspectRatio="xMidYMid slice">
     {variant === 'flow' && <>
       <rect width="720" height="380" fill="#eaf3ff"/><circle cx="623" cy="69" r="108" fill="#dbeaff"/>
       <rect x="96" y="48" width="528" height="294" rx="16" fill="#fff" stroke="#c8dbef"/><rect x="96" y="48" width="118" height="294" rx="16" fill="#1a3154"/>
@@ -35,9 +36,10 @@ const { variant, title } = Astro.props;
       <circle cx="360" cy="180" r="25" fill="#b8d3f7"/><path d="m348 180 11 11 17-22" fill="none" stroke="#fff" stroke-width="5"/><rect x="322" y="235" width="76" height="9" rx="4" fill="#9fb3c9"/>
       <circle cx="516" cy="180" r="25" fill="#a9d9c1"/><path d="M503 180h26m-13-13v26" stroke="#fff" stroke-width="5"/><rect x="478" y="235" width="76" height="9" rx="4" fill="#9db9aa"/>
     </>}
-  </svg>
+  </svg>}
 </div>
 <style>
   .project-visual { width: 100%; height: 100%; overflow: hidden; background: #edf4ff; }
-  svg { width: 100%; height: 100%; }
+  svg, .real-cover { width: 100%; height: 100%; }
+  .real-cover { object-fit: cover; }
 </style>

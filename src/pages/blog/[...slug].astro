@@ -26,7 +26,7 @@ const olderPost = posts[currentIndex + 1];
       <div class="tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
     </header>
     <div class="prose"><Content /></div>
-    <footer class="article-footer"><div class="tags"><span class="tag">示例文章</span></div>{olderPost && <a class="older-post" href={`/blog/${olderPost.id}/`}><span><small>继续阅读较早的一篇</small><strong>{olderPost.data.title}</strong></span><Icon name="arrow" size={20} /></a>}</footer>
+    <footer class="article-footer">{post.data.draft && <div class="tags"><span class="tag">本地草稿</span></div>}{olderPost && <a class="older-post" href={`/blog/${olderPost.id}/`}><span><small>继续阅读较早的一篇</small><strong>{olderPost.data.title}</strong></span><Icon name="arrow" size={20} /></a>}</footer>
   </article>
 </BaseLayout>
 <style>

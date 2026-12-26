@@ -6,7 +6,7 @@ export async function getPublishedPosts() {
 }
 
 export async function getOrderedProjects() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
   return projects.sort((a, b) => a.data.order - b.data.order);
 }
 

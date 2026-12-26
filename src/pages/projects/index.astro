@@ -9,7 +9,7 @@ const projects = await getOrderedProjects();
 const categories = ['全部', ...new Set(projects.map((project) => project.data.category))];
 ---
 <BaseLayout title="项目" description="项目作品与实现思路。">
-  <PageHero title="项目" description="展示结果，也记录过程。每个项目都包含界面预览、技术栈和实现思路。" meta={`${projects.length} 个示例项目`} />
+  <PageHero title="项目" description="展示结果，也记录过程。每个项目都包含界面预览、技术栈和实现思路。" meta={`${projects.length} 个项目`} />
   <div class="container projects-content">
     <div class="filter-row" aria-label="项目分类">{categories.map((category, index) => <button class="filter-button" type="button" data-project-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}</div>
     <p class="filter-status" id="project-filter-status" role="status" aria-live="polite"></p>
