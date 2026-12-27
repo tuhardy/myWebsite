@@ -35,4 +35,19 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const skills = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
+  schema: z.object({
+    name: z.string(),
+    displayName: z.string(),
+    summary: z.string(),
+    description: z.string(),
+    tags: z.array(z.string()).default([]),
+    relatedProject: reference('projects').optional(),
+    source: z.string(),
+    references: z.array(z.object({ title: z.string(), path: z.string() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, skills };

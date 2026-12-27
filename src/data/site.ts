@@ -11,12 +11,7 @@ export const site = {
     { label: '首页', href: '/' },
     { label: '项目', href: '/projects' },
     { label: '博客', href: '/blog' },
-    { label: 'Skills', href: '/#skills' },
-  ],
-  skillGroups: [
-    { title: '开发基础', skills: ['TypeScript', 'JavaScript', 'HTML / CSS', 'Git'] },
-    { title: '框架与工具', skills: ['React', 'Vue', 'Astro', 'Vite'] },
-    { title: '设计与体验', skills: ['响应式设计', '交互动效', '可访问性', '设计 Tokens'] },
+    { label: 'AI Skills', href: '/skills' },
   ],
 } as const;
 

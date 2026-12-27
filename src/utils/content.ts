@@ -10,6 +10,11 @@ export async function getOrderedProjects() {
   return projects.sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function getPublishedSkills() {
+  const skills = await getCollection('skills', ({ data }) => import.meta.env.DEV || !data.draft);
+  return skills.sort((a, b) => a.data.displayName.localeCompare(b.data.displayName));
+}
+
 export function formatDate(date: Date) {
   return new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',

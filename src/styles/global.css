@@ -156,7 +156,7 @@ p { text-wrap: pretty; }
 .prose strong { color: var(--text); }
 .prose code { padding: 0.15em 0.4em; border-radius: 5px; background: var(--code-bg); color: var(--text); font-family: var(--font-mono); font-size: 0.88em; }
 .prose pre { overflow-x: auto; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--code-bg); line-height: 1.7; }
-.prose pre code { padding: 0; background: none; font-size: 13px; }
+.prose pre code { padding: 0; background: none; color: inherit; font-size: 13px; }
 .prose blockquote { margin: 1.5em 0; padding: 12px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--blue-soft); }
 .prose blockquote p { margin: 0; }
 .prose figure { margin: 1.6em 0; }

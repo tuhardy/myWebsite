@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
     <input name="q" type="search" autocomplete="off" placeholder="搜索项目、文章或技术关键词" aria-label="搜索项目和文章" />
     <button class="button" type="submit" id="hero-search-button">搜索</button>
   </form>
-  <div class="hot-searches"><span>热门搜索：</span>{['Astro', 'React', 'CSS'].map((query) => <button type="button" data-search-query={query}>{query === 'CSS' ? 'CSS 动效' : query}</button>)}</div>
+  <div class="hot-searches"><span>热门搜索：</span>{['Astro', 'React', 'CSS', 'lyric-action-mv'].map((query) => <button type="button" data-search-query={query}>{query === 'CSS' ? 'CSS 动效' : query}</button>)}</div>
 </div>
 <style>
   .search-area { max-width: 680px; margin: 0 auto; }

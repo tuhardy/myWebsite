@@ -111,7 +111,7 @@ const globalFrame = first + i;
   </div>
 
   <section class="retrospective-cta container" aria-labelledby="retrospective-title">
-    <div><h2 id="retrospective-title">六章之外，还有完整的制作记录。</h2><p>工程故障、历史版本、可复用 Skills 和“如果重做会更早做的五件事”，都整理在独立复盘中。</p></div>
+    <div><h2 id="retrospective-title">六章之外，还有完整的制作记录。</h2><p>工程故障、历史版本、可复用 Skills 和“如果重做会更早做的五件事”，都整理在独立复盘中。</p><p class="case-skills">AI 工作流：<a href="/skills/narrative-mv/">Narrative MV</a> · <a href="/skills/lyric-action-mv/">Lyric Action MV</a></p></div>
     <div class="cta-actions"><a class="button" href={retrospective}>阅读完整制作复盘<Icon name="arrow" size={17} /></a><a class="button button-secondary" href="#watch">回到最终成片</a></div>
   </section>
 </article>
@@ -173,6 +173,9 @@ const globalFrame = first + i;
   .retrospective-cta { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 32px; align-items: center; margin-top: 64px; padding: 32px 36px; border: 1px solid color-mix(in srgb,var(--blue) 16%,var(--line)); border-radius: var(--radius-lg); background: var(--blue-soft); }
   .retrospective-cta h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.025em; }
   .retrospective-cta p { max-width: 650px; margin: 0; color: var(--muted); font-size: 14px; }
+  .retrospective-cta .case-skills { margin-top: 10px; font-size: 12px; }
+  .case-skills a { color: var(--blue); }
+  .case-skills a:hover { text-decoration: underline; }
   .cta-actions { display: flex; flex-direction: column; gap: 10px; }
   @media (max-width: 900px) { .chapter-layout { grid-template-columns: minmax(230px,.8fr) minmax(0,1.2fr); gap: 26px; } .render-pipeline { grid-template-columns: repeat(2,1fr); } .render-pipeline li:nth-child(2) { border-right: 0; } .render-pipeline li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
   @media (max-width: 720px) {

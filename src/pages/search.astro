@@ -4,14 +4,14 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 ---
 <BaseLayout title="搜索" description="搜索个人网站中的项目和文章。">
-  <PageHero title="找到你感兴趣的内容" description="搜索项目、技术文章、分类或技术栈。输入时会即时显示结果。" />
+  <PageHero title="找到你感兴趣的内容" description="搜索项目、技术文章和 AI Skills。输入时会即时显示结果。" />
   <div class="narrow-container search-content">
     <form class="search-form" id="search-page-form" role="search">
       <Icon name="search" size={21} />
-      <input id="search-page-input" type="search" name="q" autocomplete="off" placeholder="例如：Astro、CSS、项目" aria-label="输入搜索关键词" />
+      <input id="search-page-input" type="search" name="q" autocomplete="off" placeholder="例如：Astro、MV、lyric-action-mv" aria-label="输入搜索关键词" />
       <button class="button" type="submit">搜索</button>
     </form>
-    <div class="filter-row" aria-label="搜索内容类型"><button class="filter-button" type="button" data-search-type="all" aria-pressed="true">全部</button><button class="filter-button" type="button" data-search-type="项目" aria-pressed="false">项目</button><button class="filter-button" type="button" data-search-type="博客" aria-pressed="false">博客</button></div>
+    <div class="filter-row" aria-label="搜索内容类型"><button class="filter-button" type="button" data-search-type="all" aria-pressed="true">全部</button><button class="filter-button" type="button" data-search-type="项目" aria-pressed="false">项目</button><button class="filter-button" type="button" data-search-type="博客" aria-pressed="false">博客</button><button class="filter-button" type="button" data-search-type="AI Skill" aria-pressed="false">AI Skills</button></div>
     <p class="search-status" id="search-status" role="status" aria-live="polite">正在加载搜索索引…</p>
     <div class="search-results" id="search-results"></div>
     <div class="empty-state" id="search-empty" hidden><strong>没有找到匹配内容</strong><span id="empty-message">试试更短的关键词，或切换到“全部”。</span></div>
@@ -41,7 +41,7 @@ import Icon from '../components/Icon.astro';
   @media (max-width: 600px) { .search-content { padding-top: 28px; } .search-results :global(.result-item) { grid-template-columns: 48px minmax(0,1fr); gap: 10px 12px; padding: 18px 16px; } .search-results :global(.result-item p), .search-results :global(.result-action) { display: none; } }
 </style>
 <script>
-  type SearchItem = { type: '项目' | '博客'; title: string; description: string; category: string; url: string; keywords: string };
+  type SearchItem = { type: '项目' | '博客' | 'AI Skill'; title: string; description: string; category: string; url: string; keywords: string };
   const input = document.querySelector<HTMLInputElement>('#search-page-input');
   const form = document.querySelector<HTMLFormElement>('#search-page-form');
   const results = document.querySelector<HTMLElement>('#search-results');
@@ -69,7 +69,7 @@ import Icon from '../components/Icon.astro';
       const title = document.createElement('h2'); title.textContent = item.title;
       const description = document.createElement('p'); description.textContent = item.description;
       copy.append(title, description);
-      const action = document.createElement('span'); action.className = 'result-action'; action.textContent = item.type === '项目' ? '查看项目' : '阅读文章';
+      const action = document.createElement('span'); action.className = 'result-action'; action.textContent = item.type === '项目' ? '查看项目' : item.type === 'AI Skill' ? '查看 Skill' : '阅读文章';
       link.append(type, copy, action); return link;
     }));
     status.textContent = query ? `找到 ${matches.length} 条与“${input.value.trim()}”相关的内容` : `共 ${matches.length} 条可浏览内容`;

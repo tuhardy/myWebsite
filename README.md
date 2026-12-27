@@ -11,6 +11,18 @@
 
 不依赖客户端 UI 框架、数据库或 CMS。
 
+## AI Skills
+
+这里的 Skills 指给 AI Agent 使用的工作流，不是个人技术标签：
+
+- `/skills/`：AI Skills 索引
+- `/skills/narrative-mv/`：音乐叙事与独立审美验收框架
+- `/skills/lyric-action-mv/`：从《崂山道士》项目沉淀的逐句动作与证据化制作流程
+
+每个详情页保留完整正文，提供原始 `SKILL.md`、全部 references 和包含正确目录结构的 ZIP 包。下载不会自动安装或修改 Agent 配置。重新打包可运行 `.\scripts\package-ai-skills.ps1`；脚本使用 ZIP 标准正斜杠路径并校验包内条目。
+
+Skills 已加入 `/search-index.json`，可按精确名称或“歌曲身份、逐句动作、审美验收”等用途关键词搜索，并使用 `AI Skill` 类型筛选。`narrative-mv` 是原有创作框架，`lyric-action-mv` 是项目经验的新沉淀，两者互补。
+
 ## 本地预览《崂山道士》代码动画 MV
 
 这是一个真实视频项目的草稿案例，采用“作品页＋制作复盘”双页结构：

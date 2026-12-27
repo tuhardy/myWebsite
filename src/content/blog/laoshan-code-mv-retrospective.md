@@ -291,10 +291,10 @@ Chrome JPEG 是全范围输入，直接编码容易出现全范围与色彩矩�
 
 | 文件 | 作用 |
 | --- | --- |
-| `skills/narrative-mv/SKILL.md` | 保留创作自由度：先理解音乐，再决定形式；技术通过不能替代审美通过 |
-| `skills/lyric-action-mv/SKILL.md` | 增加歌词驱动 MV 的执行流水线：身份样段、动作契约、基线锁、阶段验收与交付证据 |
-| `references/event-contract.md` | 规定每个事件的来源、动作、接触、结果、镜头和证据字段 |
-| `references/review-gates.md` | 区分歌曲身份、逐句样段、整片工程和整片审美四道 Gate |
+| [`skills/narrative-mv/SKILL.md`](/skills/narrative-mv/) | 保留创作自由度：先理解音乐，再决定形式；技术通过不能替代审美通过 |
+| [`skills/lyric-action-mv/SKILL.md`](/skills/lyric-action-mv/) | 增加歌词驱动 MV 的执行流水线：身份样段、动作契约、基线锁、阶段验收与交付证据 |
+| [`references/event-contract.md`](/skills/lyric-action-mv/references/event-contract.md) | 规定每个事件的来源、动作、接触、结果、镜头和证据字段 |
+| [`references/review-gates.md`](/skills/lyric-action-mv/references/review-gates.md) | 区分歌曲身份、逐句样段、整片工程和整片审美四道 Gate |
 
 核心事件被压缩成这份契约：
 

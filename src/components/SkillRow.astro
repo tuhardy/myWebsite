@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { skill: CollectionEntry<'skills'>; heading?: 'h2' | 'h3'; compact?: boolean; }
+const { skill, heading = 'h2', compact = false } = Astro.props;
+const Heading = heading;
+---
+<article class:list={['skill-entry', { compact }]}>
+  <a class="skill-row" href={`/skills/${skill.id}/`}>
+    <div>
+      <div class="skill-title"><Heading>{skill.data.displayName}</Heading><code>{skill.data.name}</code></div>
+      <p>{skill.data.summary}</p>
+      <div class="tags">{skill.data.tags.slice(0, compact ? 3 : 5).map((tag) => <span class="tag">{tag}</span>)}</div>
+    </div>
+    <Icon name="arrow" size={20} />
+  </a>
+</article>
+<style>
+  .skill-entry { border-bottom: 1px solid var(--line); }
+  .skill-entry:last-child { border-bottom: 0; }
+  .skill-row { display: grid; grid-template-columns: minmax(0,1fr) 22px; gap: 20px; align-items: center; padding: 24px 18px; transition: background .2s,padding .2s; }
+  .skill-row:hover { background: var(--blue-soft); }
+  .skill-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .skill-title h2, .skill-title h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  code { padding: 3px 7px; border-radius: 5px; background: var(--code-bg); color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+  p { max-width: 680px; margin: 8px 0 13px; color: var(--muted); font-size: 13px; }
+  .skill-row > svg { color: var(--faint); transition: color .2s,transform .2s; }
+  .skill-row:hover > svg { color: var(--blue); transform: translateX(3px); }
+  .compact .skill-row { padding: 17px 4px; }
+  .compact .skill-title h3 { font-size: 15px; }
+  .compact p { display: -webkit-box; overflow: hidden; margin: 6px 0 10px; font-size: 12px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .compact code { font-size: 10px; }
+  @media (max-width: 560px) { .skill-row { padding-inline: 10px; } .skill-title h2 { font-size: 18px; } }
+</style>
