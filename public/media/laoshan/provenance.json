@@ -1,0 +1,103 @@
+{
+  "project": "Laoshan code-generated MV",
+  "sourceLocation": "Provided only at preparation time through --source or MV_SOURCE; not required at runtime.",
+  "publicDistribution": "not approved by this preparation step",
+  "assets": [
+    {
+      "output": "public/media/laoshan/images/directions.webp",
+      "source": "output/covers/contact-sheet.png",
+      "operation": "Early four-direction contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/identity-sample.webp",
+      "source": "output/revisions/woodcut-song/motion.jpg",
+      "operation": "Approved song-identity sample contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/full-timeline.webp",
+      "source": "output/full-song/contact.jpg",
+      "operation": "Full-song contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/opening-c.webp",
+      "source": "output/c-opening-motion.jpg",
+      "operation": "C opening contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/opening-e.webp",
+      "source": "output/e-recording-motion.jpg",
+      "operation": "E opening contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/action-gold.webp",
+      "source": "output/review-dense-stage1/gold-white-wall.png",
+      "operation": "Gold/white action review image resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/action-mouth.webp",
+      "source": "output/review-dense-stage1/mouth-ear.png",
+      "operation": "Mouth/ear action review image resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/action-body.webp",
+      "source": "output/review-dense-stage1/body-touch-self.png",
+      "operation": "Body/touch/self action review image resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/banquet-contact.webp",
+      "source": "output/dense-banquet-contact.jpg",
+      "operation": "Banquet correction contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/landscape-contact.webp",
+      "source": "output/dense-landscape-contact.jpg",
+      "operation": "Landscape correction contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/final-contact.webp",
+      "source": "output/dense-final/contact.jpg",
+      "operation": "Final full-film contact sheet resized and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/images/poster.webp",
+      "source": "output/laoshan-dense-final.mp4",
+      "operation": "Frame at 64 seconds, resized to 1600px wide and encoded as WebP",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/video/final.mp4",
+      "source": "output/laoshan-dense-final.mp4",
+      "operation": "Unmodified local copy; loaded only after an explicit user action",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/video/identity-sample.mp4",
+      "source": "output/revisions/woodcut-song/approved-29-59.mp4",
+      "operation": "Unmodified local copy; loaded only after an explicit user action",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/video/banquet.mp4",
+      "source": "output/dense-banquet-preview.mp4",
+      "operation": "Unmodified local copy; loaded only after an explicit user action",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    },
+    {
+      "output": "public/media/laoshan/video/landscape.mp4",
+      "source": "output/dense-landscape-preview.mp4",
+      "operation": "Unmodified local copy; loaded only after an explicit user action",
+      "usage": "bundled for portable development preview; verify rights before public distribution"
+    }
+  ]
+}

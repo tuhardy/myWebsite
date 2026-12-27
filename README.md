@@ -37,7 +37,15 @@ node scripts/prepare-laoshan-media.mjs --source "C:\Users\EDY\Desktop\lsds"
 npm run dev
 ```
 
-媒体脚本只读取指定目录，生成 WebP 图片并复制最终成片与三支关键样片到 `public/media/laoshan/`。该目录已被 Git 忽略，脚本同时写入 `provenance.json` 记录每项素材的来源和处理方式。
+媒体脚本只读取指定目录，生成 WebP 图片并复制最终成片与三支关键样片到 `public/media/laoshan/`。**这些精选媒体已随仓库携带，正常克隆和运行不需要原始 lsds 目录，也不需要安装 FFmpeg。**脚本同时写入 `provenance.json` 记录每项素材的来源和处理方式。
+
+只有需要重新生成媒体时，才单独安装 FFmpeg 并提供原项目路径：
+
+```bash
+node scripts/prepare-laoshan-media.mjs --source "你的本地 lsds 路径"
+```
+
+如果已经存在完整媒体，不带 `--source` 运行脚本只会确认文件齐全，不会重复生成。
 
 **授权边界：**两个内容文件均为 `draft: true`，开发服务器可见，生产构建排除其页面与搜索条目。但 Astro 会原样复制 `public/` 中的媒体，草稿不是访问控制；当前构建产物不能直接部署。确认音乐及公开发行授权、制作正式 Web 视频并选择托管方式后，再调整草稿和媒体策略。
 
