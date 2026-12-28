@@ -1,10 +1,12 @@
 ---
 name: narrative-mv
 displayName: Narrative MV
+category: 音乐叙事与审美验收框架
+version: 1.0.0
+status: stable
 summary: 用于音乐驱动视觉作品的创作与独立审美验收，强调先理解音乐，再决定形式。
 description: Create and independently review music-driven visual work with creative freedom. Use for MVs, lyric videos, visual albums, kinetic typography, music visualizers, 3D/abstract/experimental animation, live-action/code hybrids, and aesthetic acceptance loops.
 tags: [AI Skill, 音乐叙事, 视觉创作, 审美验收]
-relatedProject: laoshan-code-mv
 source: skills/narrative-mv/SKILL.md
 references:
   - title: 独立审美总监提示词

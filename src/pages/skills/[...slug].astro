@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getPublishedSkills, getOrderedProjects } from '../../utils/content';
+import { getRelationsForSkill, relationLabels } from '../../data/skillProjects';
 
 export async function getStaticPaths() {
   const skills = await getPublishedSkills();
@@ -13,7 +14,11 @@ interface Props { skill: CollectionEntry<'skills'>; }
 const { skill } = Astro.props;
 const { Content } = await render(skill);
 const projects = await getOrderedProjects();
-const relatedProject = skill.data.relatedProject ? projects.find((project) => project.id === skill.data.relatedProject?.id) : undefined;
+const linkedProjects = getRelationsForSkill(skill.id).flatMap((relation) => {
+  const project = projects.find((item) => item.id === relation.project);
+  return project ? [{ ...relation, project }] : [];
+});
+const statusLabels = { stable: '稳定版', experimental: '实验版', archived: '已归档' } as const;
 ---
 <BaseLayout title={`${skill.data.displayName} · AI Skill`} description={skill.data.summary}>
   <article class="skill-document narrow-container">
@@ -22,10 +27,14 @@ const relatedProject = skill.data.relatedProject ? projects.find((project) => pr
       <h1>{skill.data.displayName}</h1>
       <div class="document-meta"><span>AI Agent Skill</span><code>{skill.data.name}</code></div>
       <p>{skill.data.summary}</p>
+      <div class="skill-facts"><span>{skill.data.category}</span><span>v{skill.data.version}</span><span>{statusLabels[skill.data.status]}</span></div>
       <div class="tags">{skill.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
-      <div class="document-actions"><a class="button" href={`/skills/${skill.id}/SKILL.md`} target="_blank" rel="noreferrer">原始 SKILL.md<Icon name="external" size={16} /></a><a class="button button-secondary" href={`/skills/${skill.id}.zip`} download>下载完整 Skill 包</a>{relatedProject && <a class="button button-secondary" href={`/projects/${relatedProject.id}/`}>查看真实 MV 案例</a>}</div>
+      <div class="document-actions"><a class="button" href={`/skills/${skill.id}/SKILL.md`} target="_blank" rel="noreferrer">原始 SKILL.md<Icon name="external" size={16} /></a><a class="button button-secondary" href={`/skills/${skill.id}.zip`} download>下载完整 Skill 包</a>{linkedProjects[0] && <a class="button button-secondary" href={`/projects/${linkedProjects[0].project.id}/`}>查看真实 MV 案例</a>}</div>
       <nav class="reference-links" aria-label="Skill 参考文件"><strong>参考文件</strong>{skill.data.references.map((reference) => <a href={reference.path} target="_blank" rel="noreferrer">{reference.title}<Icon name="external" size={13} /></a>)}</nav>
     </header>
+
+    {linkedProjects.length > 0 && <section class="project-relations" aria-labelledby="project-relations-title"><h2 id="project-relations-title">项目关联</h2><div class="relation-list">{linkedProjects.map(({ project, relation }) => <a class="relation-row" href={`/projects/${project.id}/`}><span><strong>{project.data.title}</strong><small>{relationLabels[relation]}</small></span><Icon name="arrow" size={17} /></a>)}</div></section>}
+
     <div class="prose"><Content /></div>
     <footer class="document-footer"><p>来源：<code>{skill.data.source}</code></p><p>这些是可复查的 Skill 源文件。保存或下载不会自动安装，也不会修改任何 Agent 的全局配置。</p></footer>
   </article>
@@ -40,15 +49,26 @@ const relatedProject = skill.data.relatedProject ? projects.find((project) => pr
   .document-meta { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--faint); font-size: 12px; }
   .document-meta code { padding: 3px 8px; border-radius: 5px; background: var(--code-bg); color: var(--muted); font-family: var(--font-mono); }
   .document-header > p { max-width: 680px; margin: 16px 0 18px; color: var(--muted); }
+  .skill-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0; color: var(--muted); font-size: 13px; }
+  .skill-facts span + span { padding-left: 16px; border-left: 1px solid var(--line-strong); }
+  .skill-facts span:nth-child(2) { color: var(--blue); font-family: var(--font-mono); }
   .document-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .reference-links { display: flex; flex-wrap: wrap; gap: 9px 16px; align-items: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
   .reference-links strong { color: var(--text); }
   .reference-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); }
   .reference-links a:hover { text-decoration: underline; }
+  .project-relations { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .project-relations h2 { margin: 0 0 12px; font-size: 18px; }
+  .relation-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 10px; border-top: 1px solid var(--line); }
+  .relation-row strong, .relation-row small { display: block; }
+  .relation-row strong { font-size: 14px; }
+  .relation-row small { margin-top: 3px; color: var(--blue); font-size: 12px; }
+  .relation-row > svg { color: var(--faint); }
+  .relation-row:hover { color: var(--blue); }
   .skill-document > .prose { margin-top: 34px; }
   .document-footer { margin-top: 56px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
   .document-footer p { margin: 0; color: var(--muted); font-size: 12px; }
   .document-footer p + p { margin-top: 8px; }
   .document-footer code { font-family: var(--font-mono); }
-  @media (max-width: 600px) { .skill-document { padding-top: 24px; } .document-header { padding-top: 34px; } .document-actions { align-items: stretch; flex-direction: column; } }
+  @media (max-width: 600px) { .skill-document { padding-top: 24px; } .document-header { padding-top: 34px; } .document-actions { align-items: stretch; flex-direction: column; } .skill-facts { flex-direction: column; } .skill-facts span + span { padding-left: 0; border-left: 0; } }
 </style>

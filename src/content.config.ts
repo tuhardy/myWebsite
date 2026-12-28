@@ -40,10 +40,12 @@ const skills = defineCollection({
   schema: z.object({
     name: z.string(),
     displayName: z.string(),
+    category: z.string(),
+    version: z.string(),
+    status: z.enum(['stable', 'experimental', 'archived']).default('stable'),
     summary: z.string(),
     description: z.string(),
     tags: z.array(z.string()).default([]),
-    relatedProject: reference('projects').optional(),
     source: z.string(),
     references: z.array(z.object({ title: z.string(), path: z.string() })).default([]),
     draft: z.boolean().default(false),

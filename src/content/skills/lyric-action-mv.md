@@ -1,10 +1,12 @@
 ---
 name: lyric-action-mv
 displayName: Lyric Action MV
+category: 歌词动作与证据化制作流程
+version: 1.0.0
+status: stable
 summary: 把歌曲身份、逐句动作和验收证据连成生产线，用于歌词驱动的代码动画 MV。
 description: Build or revise lyric-driven code animation MVs with verifiable musical and narrative relationships. Use for song-identity samples, long static stretches or repeated compositions lacking lyric-specific visuals, caption/vocal timing separation, per-line action-contact-result events, staged preview reviews, protected approved baselines, deterministic frame rendering, contact geometry, and evidence-bounded final acceptance.
 tags: [AI Skill, 歌词驱动, 逐句动作, 确定性渲染, MV 验收]
-relatedProject: laoshan-code-mv
 source: skills/lyric-action-mv/SKILL.md
 references:
   - title: 逐句动作契约模板

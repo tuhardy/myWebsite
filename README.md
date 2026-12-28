@@ -21,7 +21,16 @@
 
 每个详情页保留完整正文，提供原始 `SKILL.md`、全部 references 和包含正确目录结构的 ZIP 包。下载不会自动安装或修改 Agent 配置。重新打包可运行 `.\scripts\package-ai-skills.ps1`；脚本使用 ZIP 标准正斜杠路径并校验包内条目。
 
-Skills 已加入 `/search-index.json`，可按精确名称或“歌曲身份、逐句动作、审美验收”等用途关键词搜索，并使用 `AI Skill` 类型筛选。`narrative-mv` 是原有创作框架，`lyric-action-mv` 是项目经验的新沉淀，两者互补。
+Skills 已加入 `/search-index.json`，可按精确名称或“歌曲身份、逐句动作、审美验收”等用途关键词搜索，并使用 `AI Skill` 类型筛选。
+
+Skill 卡片只显示功能分类、独立版本和维护状态，不使用“项目中已有／后新增”作为全局标签。项目关系集中维护在 `src/data/skillProjects.ts`：
+
+- `used`：制作过程中使用
+- `derived`：项目完成后沉淀
+- `updated`：项目迭代中修订
+- `reused`：后续项目复用
+
+新增项目只需追加关联记录，Skill 详情页和项目案例页会从同一份数据生成关系说明。
 
 ## 本地预览《崂山道士》代码动画 MV
 

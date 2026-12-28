@@ -11,7 +11,7 @@ const laoshan = projects.find((project) => project.id === 'laoshan-code-mv');
 <BaseLayout title="AI Skills" description="我在 AI 协作中使用或从真实项目中整理的可复用工作流。">
   <PageHero title="AI Skills" description="给 AI Agent 使用的指令、工作流与验收约束。这里不是个人技术栈，也不展示技能熟练度。" meta={`${skills.length} 个可复用 Skills`} />
   <div class="narrow-container skills-content">
-    <p class="skills-intro">这里收录我在 AI 协作中<strong>使用或从项目实践中整理</strong>的工作流。Narrative MV 是原有创作框架；Lyric Action MV 是从《崂山道士》返工经验中沉淀的新流程。两者互补，不是替代关系。</p>
+    <p class="skills-intro">这里收录我在 AI 协作中<strong>使用或从项目实践中整理</strong>的工作流。卡片只显示稳定的功能分类与独立版本；“制作过程中使用”和“项目完成后沉淀”等关系在独立关联数据中维护，新增项目不会改变 Skill 的全局定位。</p>
     <div class="skill-list">{skills.map((skill) => <SkillRow skill={skill} />)}</div>
     <aside class="usage-note"><h2>与真实项目对应</h2><p>这些 Skill 不规定固定视觉风格，也不是“一键生成视频”的工具。它们负责指导 AI 理解任务、执行过程并保留验收证据。</p>{laoshan && <a href="/projects/laoshan-code-mv/">查看《崂山道士》代码动画 MV 案例</a>}<p class="install-note">阅读或下载 Skill 源文件不会自动安装到任何 Agent，也不会修改全局配置。实际安装位置按所用 Agent 环境的项目 Skill 规范执行。</p></aside>
   </div>

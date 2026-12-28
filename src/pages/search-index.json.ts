@@ -15,7 +15,7 @@ export async function GET() {
     })),
     ...skills.map((skill) => ({
       type: 'AI Skill', title: `${skill.data.displayName} (${skill.data.name})`, description: skill.data.summary,
-      category: 'AI 工作流', url: `/skills/${skill.id}/`,
+      category: skill.data.category, url: `/skills/${skill.id}/`,
       keywords: [skill.data.name, skill.data.displayName, ...skill.data.tags, 'AI Agent Skill', 'AI 工作流', '代码动画 MV'].join(' '),
     })),
   ];
