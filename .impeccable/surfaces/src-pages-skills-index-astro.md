@@ -2,27 +2,27 @@
 version: 1
 slug: "src-pages-skills-index-astro"
 primary_target: "src/pages/skills/index.astro"
-related_targets: ["src/pages/skills/[...slug].astro","src/components/Skills.astro"]
+related_targets: ["src/components/SkillStage.astro","src/components/OptimizationGuide.astro"]
 ---
 
 # AI Skills surface brief
 
 ## Scope and mode
-Read：AI 工作流 Skill 索引与完整文档页，并在首页、主导航和全站搜索中提供入口。
+Read + Experience：可切换版本封面展台、轻量文档索引，以及先展示优化思考的 Skill 详情页。
 
 ## Audience, job, content and constraints
-访客需要找到实际用于 MV 项目的 AI Skills，而不是站点主人的个人技术标签。来源为 lsds/skills/narrative-mv 和 lyric-action-mv，保留完整正文与 references 链接；与真实 MV 案例关联，但不能暗示 Skills 会自动运行或已获得安装。
+首页用于快速浏览与查找当前 Skill；详情页用于理解 v1→v2 的优化动机、规则差异和证据，再阅读当前完整文档。Lyric Action MV 是 Narrative MV v2.0.0，narrative-mv 是 v1.0.0 历史档案。展台必须由数据驱动，未来 Skill 可复用；不得为某个 Skill 写死独立结构。草稿媒体只在开发预览显示。
 
 ## Direction contract
 
-THESIS: Skills 是可阅读、可检索、可复用的 AI 工作流，不是个人熟练度展示。
+THESIS: 首页以版本封面制造记忆点，详情页以优化思考建立理解；比较服务于解释为什么修改，而不是展示关系复杂度。
 
-OWN-WORLD: 完全沿用现有浅灰蓝背景、白色内容表面、科技蓝动作色和文章排版；以名称、用途、标签和方向箭头区分条目，不添加技术进度条或图标卡片矩阵。
+OWN-WORLD: 沿用浅灰蓝背景、白色表面和科技蓝。展台采用大版本字、规则线、局部色块与少量真实 MV 画面，约占桌面首屏 35–40%，不是营销 Hero。下方为紧凑文档行。详情页为阅读型优化档案：左侧导读、右侧五项升级，证据内联展开，随后是 v2 完整文档。
 
-STORY: 首页看到两个实际 AI Skill，点击进入索引或文档；全站搜索能按 narrative-mv、lyric-action-mv 及用途关键词找到它们。文档页说明用途、完整约束、参考文件和对应 MV 项目，并提供原始 SKILL.md。
+STORY: 首屏看到当前版本名称、用途、版本状态和一句主张。悬停、点击或键盘选择其他 Skill 时，展台切换但不丢失输入焦点。筛选改变可见文档，当前展台随首个可见项更新。详情页先解释核心痛点与五项升级，再进入完整文档，最后到达历史版本。
 
-FIRST VIEWPORT: PageHero 明确标题“AI Skills”和用途说明，下方立即出现 narrative-mv 与 lyric-action-mv 两个真实入口。主行动是打开 Skill 文档，不需要动画。
+FIRST VIEWPORT: 紧凑导航下是可切换版本封面：大版本号、Skill 名称、主张、规则步骤与当前状态，主行动为查看优化与文档；下方立即出现搜索、领域/状态筛选和首批文档行。手机展台变为紧凑封面，内容不依赖悬停。没有默认自动轮播或整页动画。
 
-FORM: 用户明确纠正“skills 是 AI 用的 skills，不是我用的”，并要求能搜索到 MV 使用的 Skill；seed: none (pinned) — “我说的是skills是ai用的skills，不是我用的，而且做这个mv用的skill我怎么在这个网站搜不到”。
+FORM: 用户确认“A，版本封面＋可切换展台，开始实现”；seed: none (pinned) — “A，版本封面＋可切换展台，开始实现”。
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

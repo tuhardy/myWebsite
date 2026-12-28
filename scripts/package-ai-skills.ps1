@@ -12,7 +12,8 @@ $expected = @{
   'lyric-action-mv' = @(
     'lyric-action-mv/SKILL.md',
     'lyric-action-mv/references/event-contract.md',
-    'lyric-action-mv/references/review-gates.md'
+    'lyric-action-mv/references/review-gates.md',
+    'lyric-action-mv/references/token-budget.md'
   )
 }
 

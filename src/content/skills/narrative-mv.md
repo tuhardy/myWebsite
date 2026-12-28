@@ -3,7 +3,13 @@ name: narrative-mv
 displayName: Narrative MV
 category: 音乐叙事与审美验收框架
 version: 1.0.0
-status: stable
+domain: 音乐与影像
+series: Narrative MV
+featured: false
+stage:
+  tagline: 先理解音乐，再决定形式。
+  steps: [音乐理解, 形式探索, 独立审美验收]
+status: archived
 summary: 用于音乐驱动视觉作品的创作与独立审美验收，强调先理解音乐，再决定形式。
 description: Create and independently review music-driven visual work with creative freedom. Use for MVs, lyric videos, visual albums, kinetic typography, music visualizers, 3D/abstract/experimental animation, live-action/code hybrids, and aesthetic acceptance loops.
 tags: [AI Skill, 音乐叙事, 视觉创作, 审美验收]

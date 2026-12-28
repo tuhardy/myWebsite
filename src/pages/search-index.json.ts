@@ -14,8 +14,8 @@ export async function GET() {
       keywords: [...post.data.tags, post.data.category].join(' '),
     })),
     ...skills.map((skill) => ({
-      type: 'AI Skill', title: `${skill.data.displayName} (${skill.data.name})`, description: skill.data.summary,
-      category: skill.data.category, url: `/skills/${skill.id}/`,
+      type: 'AI Skill', title: `${skill.data.displayName} (${skill.data.name})`, description: skill.data.status === 'archived' ? `历史版本 · ${skill.data.summary}` : skill.data.summary,
+      category: skill.data.status === 'archived' ? `${skill.data.category} · 历史版本` : skill.data.category, url: `/skills/${skill.id}/`,
       keywords: [skill.data.name, skill.data.displayName, ...skill.data.tags, 'AI Agent Skill', 'AI 工作流', '代码动画 MV'].join(' '),
     })),
   ];

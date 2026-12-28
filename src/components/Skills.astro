@@ -1,7 +1,7 @@
 ---
 import SkillRow from './SkillRow.astro';
 import { getPublishedSkills } from '../utils/content';
-const skills = await getPublishedSkills();
+const skills = (await getPublishedSkills()).filter((skill) => skill.data.status !== 'archived');
 ---
 <section class="skills-panel" id="skills" aria-labelledby="skills-heading">
   <div class="skills-title"><div><h2 id="skills-heading">AI Skills</h2><p>给 AI 使用的工作流，不是个人技术标签。</p></div><a href="/skills">查看全部</a></div>

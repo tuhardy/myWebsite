@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { skill: CollectionEntry<'skills'>; }
+const { skill } = Astro.props;
+const archived = skill.data.status === 'archived';
+const statusLabel = archived ? '历史版' : skill.data.status === 'experimental' ? '实验版' : '稳定版';
+const searchText = [skill.id, skill.data.displayName, skill.data.name, skill.data.series, skill.data.summary, skill.data.category, skill.data.domain, skill.data.version, statusLabel, ...skill.data.tags].join(' ');
+---
+<article class="skill-index-row" data-skill-row data-preview-id={skill.id} data-domain={skill.data.domain} data-status={skill.data.status} data-search={searchText} hidden={archived}>
+  <button class="preview-trigger" type="button" data-preview-trigger={skill.id} aria-pressed="false" aria-label={`预览 ${skill.data.displayName}`} disabled>
+    <span class="row-name">{skill.data.displayName}</span>
+    <span class="row-summary">{skill.data.summary}</span>
+  </button>
+  <div class="row-meta"><span>{skill.data.domain}</span><span class="row-version">v{skill.data.version}</span><span class:list={[{ archived }]}>{statusLabel}</span></div>
+  <a class="row-detail" href={`/skills/${skill.id}/`}>{archived ? '阅读历史' : '优化与文档'}<Icon name="arrow" size={16} /></a>
+</article>
+<style>
+  .skill-index-row { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(230px,.75fr) auto; gap: 20px; align-items: center; border-bottom: 1px solid var(--line); transition: background .2s; }
+  .skill-index-row:last-child { border-bottom: 0; }
+  .skill-index-row:hover, .skill-index-row:has(.preview-trigger[aria-pressed="true"]) { background: var(--blue-soft); }
+  .preview-trigger { min-width: 0; padding: 18px 16px; border: 0; background: transparent; color: inherit; text-align: left; }
+  .row-name { display: block; font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .row-summary { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .row-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; color: var(--faint); font-size: 11px; }
+  .row-version { color: var(--blue); font-family: var(--font-mono); }
+  .row-meta .archived { color: var(--muted); }
+  .row-detail { display: inline-flex; align-items: center; gap: 5px; margin-right: 16px; color: var(--blue); font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .row-detail svg { transition: transform .2s; }
+  .row-detail:hover svg { transform: translateX(3px); }
+  .preview-trigger:disabled { opacity: 1; cursor: default; }
+  @media (max-width: 760px) {
+    .skill-index-row { grid-template-columns: 1fr auto; gap: 5px 12px; }
+    .preview-trigger { grid-column: 1 / -1; padding-bottom: 7px; }
+    .row-meta { padding-left: 16px; padding-bottom: 14px; }
+    .row-detail { grid-column: 2; grid-row: 2; padding-bottom: 14px; }
+  }
+  @media (max-width: 480px) {
+    .skill-index-row { grid-template-columns: 1fr; }
+    .row-detail { grid-column: 1; grid-row: auto; margin: 0 0 14px 16px; padding-bottom: 0; }
+    .row-meta { padding-bottom: 10px; }
+  }
+</style>

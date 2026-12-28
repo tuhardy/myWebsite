@@ -79,7 +79,9 @@
       { "name": "global-mobile", "value": "680px", "purpose": "14px gutters, compact sections, homepage hero, and article-row reflow." },
       { "name": "explorer-stack", "value": "720px", "purpose": "Stack project Explorer and make tabs horizontally scrollable; stack contact panel." },
       { "name": "navigation-mobile", "value": "760px", "purpose": "Switch to the 60px mobile navigation and menu button." },
-      { "name": "writing-stack", "value": "860px", "purpose": "Stack homepage writing and Skills; Skills uses three columns from 681px through 860px." },
+      { "name": "writing-stack", "value": "860px", "purpose": "Stack homepage writing and Skills independently from the version-cover stage." },
+      { "name": "skill-stage-compact", "value": "680px", "purpose": "Place the version cover above compact stage content and keep actions visible." },
+      { "name": "guide-nav-collapse", "value": "900px", "purpose": "Collapse the optimization guide navigation while preserving the full reading order." },
       { "name": "explorer-compact", "value": "900px", "purpose": "Reduce the Explorer tab column from 310px to 250px." },
       { "name": "project-grid-two", "value": "960px", "purpose": "Reduce project grid from three columns to two." }
     ]

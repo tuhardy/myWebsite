@@ -23,7 +23,17 @@
 
 Skills 已加入 `/search-index.json`，可按精确名称或“歌曲身份、逐句动作、审美验收”等用途关键词搜索，并使用 `AI Skill` 类型筛选。
 
-Skill 卡片只显示功能分类、独立版本和维护状态，不使用“项目中已有／后新增”作为全局标签。项目关系集中维护在 `src/data/skillProjects.ts`：
+首页采用“版本封面＋可切换展台”：大版本字、主张、规则步骤和少量真实 MV 画面构成视觉封面。点击文档行固定版本；悬停或聚焦仅临时预览，划走或失焦后恢复固定项。展台显示“已固定 / 临时预览”，不自动轮播、不抢占输入焦点。移动端改为紧凑封面，并尊重减少动态效果设置。
+
+- 默认只展示当前版本，`status: archived` 的历史版不出现在当前列表中。
+- `featured` 只决定初始展台，不写死 Lyric Action MV；没有 featured 时回退到首个当前 Skill。
+- `series + previous` 表达版本链。当前为 Lyric Action MV（Narrative MV v2.0.0），历史为 Narrative MV v1.0.0。
+- 关键词、领域和状态组合筛选支持结果计数、空状态、清空和 URL 恢复。历史筛选可切换 v1 展台。
+- `stage` 可配置 tagline、steps、cover 和 coverPublic；没有配置时使用 Skill 摘要。`coverPublic: false` 的媒体不进入生产 HTML 或客户端 JSON。
+- 详情页先显示 `src/data/skillGuides.ts` 中的五项优化档案，再显示当前完整 Skill 文档。v1 仅显示历史说明与完整原文，并链接回当前版本。
+- 证据在详情页内联展开，公开链接始终可见；`public: false` 的项目媒体只在开发预览显示。公开分发边界仍按原项目记录处理。
+
+项目关系集中维护在 `src/data/skillProjects.ts`：
 
 - `used`：制作过程中使用
 - `derived`：项目完成后沉淀

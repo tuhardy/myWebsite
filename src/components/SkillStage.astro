@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { initialSkill: CollectionEntry<'skills'>; }
+const { initialSkill } = Astro.props;
+const stage = initialSkill.data.stage;
+const tagline = stage?.tagline ?? initialSkill.data.summary;
+const steps = stage?.steps ?? [initialSkill.data.category];
+const coverVisible = stage?.cover && (stage.coverPublic || import.meta.env.DEV);
+const archived = initialSkill.data.status === 'archived';
+---
+<section class="skill-stage" data-skill-stage data-initial-skill={initialSkill.id} aria-label="Skill 版本展台">
+  <span class="sr-only" data-stage-announcement role="status" aria-live="polite" aria-atomic="true"></span>
+  <div class="stage-copy">
+    <h2 data-stage-tagline>{tagline}</h2>
+    <div class="stage-name-line"><h3 data-stage-title>{initialSkill.data.displayName}</h3><span data-stage-version>v{initialSkill.data.version}</span></div>
+    <p class="stage-series" data-stage-series>{initialSkill.data.series ?? initialSkill.data.category}</p>
+    <p class="stage-summary" data-stage-summary>{initialSkill.data.summary}</p>
+    <div class="stage-status-line"><span class="stage-dot"></span><span data-stage-status>{archived ? '历史版本' : '当前版本'}</span><span data-stage-mode>已固定</span><span data-stage-domain>{initialSkill.data.domain}</span></div>
+    <ol class="stage-steps" data-stage-steps>{steps.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
+    <div class="stage-actions">
+      <a class="stage-primary" data-stage-detail href={`/skills/${initialSkill.id}/`}><span data-stage-detail-label>{archived ? '查看历史文档' : '查看优化与文档'}</span><Icon name="arrow" size={16} /></a>
+      <a class="stage-history" data-stage-history href={initialSkill.data.previous ? `/skills/${initialSkill.data.previous.id}/` : undefined} hidden={!initialSkill.data.previous}>查看上一版</a>
+      <a class="stage-history" data-stage-next hidden>返回当前版本</a>
+    </div>
+  </div>
+  <div class:list={['stage-media', { 'has-cover': coverVisible }]} data-stage-media>
+    <img data-stage-cover src={coverVisible ? stage?.cover : undefined} alt={coverVisible ? (stage?.coverAlt ?? '') : ''} loading="eager" decoding="async" hidden={!coverVisible} />
+    <span class="stage-watermark" data-stage-watermark>v{initialSkill.data.version}</span>
+    <div class="stage-grid" aria-hidden="true"></div>
+  </div>
+</section>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .skill-stage { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(280px,.88fr); overflow: hidden; min-height: 320px; border: 1px solid color-mix(in srgb,var(--blue) 15%,var(--line)); border-radius: 22px; background: #edf3ff; box-shadow: 0 18px 44px rgba(33,67,117,.1); transition: opacity .16s,transform .16s; }
+  .skill-stage.is-switching { opacity: .68; transform: translateY(3px); }
+  .stage-copy { position: relative; z-index: 2; display: flex; min-width: 0; flex-direction: column; padding: 30px 32px; }
+  .stage-copy h2 { max-width: 590px; margin: 0; color: #172033; font-size: clamp(30px,3.6vw,46px); line-height: 1.18; letter-spacing: -.04em; }
+  .stage-name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 14px; }
+  .stage-name-line h3 { margin: 0; color: #172033; font-size: 17px; }
+  .stage-name-line > span { color: var(--blue); font-family: var(--font-mono); font-size: 12px; font-weight: 650; }
+  .stage-series { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+  .stage-summary { max-width: 590px; margin: 12px 0 0; color: #4f617a; font-size: 13px; }
+  .stage-status-line { display: flex; align-items: center; gap: 7px; margin-top: 13px; color: #435777; font-size: 11px; }
+  .stage-status-line [data-stage-mode] { color: var(--blue); font-weight: 650; }
+  .stage-status-line [data-stage-domain] { padding-left: 8px; border-left: 1px solid #bdc9da; }
+  .stage-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .stage-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .stage-steps li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid rgba(130,156,190,.38); border-radius: 6px; background: rgba(255,255,255,.34); color: #304462; font-size: 11px; white-space: nowrap; }
+  .stage-steps li > span { color: var(--blue); font-family: var(--font-mono); font-size: 9px; }
+  .stage-steps li + li::before { display: none; }
+  .stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: auto; padding-top: 22px; }
+  .stage-primary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 14px; border-radius: 9px; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 650; }
+  .stage-primary:hover { background: var(--action-hover); }
+  .stage-primary svg { transition: transform .2s; }
+  .stage-primary:hover svg { transform: translateX(3px); }
+  .stage-history { color: #405675; font-size: 12px; }
+  .stage-history:hover { color: var(--blue); text-decoration: underline; }
+  .stage-media { position: relative; overflow: hidden; min-height: 320px; background: #172033; }
+  .stage-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .76; }
+  .stage-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(23,32,51,.18),rgba(23,32,51,.03) 60%,rgba(23,32,51,.25)); pointer-events: none; }
+  .stage-watermark { position: absolute; z-index: 1; right: 18px; bottom: -20px; color: rgba(255,255,255,.13); font-family: var(--font-mono); font-size: clamp(88px,11vw,154px); font-weight: 800; line-height: 1; letter-spacing: -.08em; }
+  .stage-grid { position: absolute; inset: 0; z-index: 1; opacity: .22; background-image: linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(to bottom left,black,transparent 80%); pointer-events: none; }
+  :global(html[data-theme="dark"]) .skill-stage { border-color: #2b4261; background: #15233a; }
+  :global(html[data-theme="dark"]) .stage-copy h2, :global(html[data-theme="dark"]) .stage-name-line h3 { color: #edf3fb; }
+  :global(html[data-theme="dark"]) .stage-summary, :global(html[data-theme="dark"]) .stage-status-line, :global(html[data-theme="dark"]) .stage-history { color: #adbbcd; }
+  :global(html[data-theme="dark"]) .stage-steps li { color: #c2d0e2; }
+  @media (max-width: 860px) {
+    .skill-stage { grid-template-columns: minmax(0,1fr) minmax(220px,.65fr); }
+    .stage-copy { padding: 26px; }
+    .stage-copy h2 { font-size: clamp(28px,4vw,38px); }
+  }
+  @media (max-width: 680px) {
+    .skill-stage { grid-template-columns: 1fr; min-height: 0; }
+    .stage-media { order: -1; min-height: 122px; }
+    .stage-copy { padding: 22px; }
+    .stage-copy h2 { font-size: 32px; }
+    .stage-summary { font-size: 12px; }
+    .stage-watermark { right: 14px; bottom: -14px; font-size: 90px; }
+    .stage-steps { margin-top: 17px; }
+    .stage-actions { margin-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .skill-stage { transition: none; } .skill-stage.is-switching { opacity: 1; transform: none; } }
+</style>
