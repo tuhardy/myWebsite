@@ -22,7 +22,7 @@ const projects = defineCollection({
     year: z.number().int(),
     category: z.enum(['Web 应用', '效率工具', '创意实验', '影像创作']),
     tags: z.array(z.string()),
-    visual: z.enum(['flow', 'mark', 'motion', 'shelf']),
+    visual: z.enum(['flow', 'mark', 'motion', 'shelf', 'hlq']),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     caseStudy: z.enum(['laoshan']).optional(),
@@ -32,6 +32,7 @@ const projects = defineCollection({
     order: z.number().int().default(99),
     repository: z.string().url().optional(),
     demo: z.string().url().optional(),
+    playable: z.boolean().default(false),
   }),
 });
 

@@ -128,6 +128,7 @@ featured: true
 order: 1
 # demo: https://your-real-demo.example
 # repository: https://github.com/your-name/repository
+# playable: true # 可选：在详情页按需嵌入 demo，必须同时填写 demo
 ---
 
 在这里撰写项目背景、核心设计和实现思路。
@@ -135,8 +136,13 @@ order: 1
 
 - `featured: true` 且排在前三位的项目进入首页切换画布。
 - `order` 控制项目排序。
-- `visual` 选择内置 SVG 插画；新风格在 `src/components/ProjectVisual.astro` 中添加。
+- `visual` 选择内置 SVG 插画；新风格在 `src/components/ProjectVisual.astro` 中添加。`hlq` 是海战棋项目的定制预览，使用真实游戏截图。
 - 不填写 `demo` 或 `repository` 时，详情页不会显示空按钮。
+- 设置 `playable: true` 且填写 `demo` 后，项目封面会变为按需加载的站内试玩；未启用 JavaScript 或嵌入失败时仍可通过新窗口打开。
+
+### 海战棋项目关联
+
+`src/content/projects/hlq.md` 关联独立仓库 `https://github.com/tuhardy/hlq`，在线试玩来自 `https://tuhardy.github.io/hlq/`。主站不复制游戏逻辑，也不参与游戏部署；只有访客点击“站内试玩”后才创建 iframe。项目封面截图位于 `public/media/hlq/images/`，来源与处理记录见同项目下的 `provenance.json`。
 
 ## 页面与搜索
 

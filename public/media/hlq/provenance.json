@@ -1,0 +1,13 @@
+{
+  "project": "晴海舰队 · 海战棋",
+  "sourceRepository": "https://github.com/tuhardy/hlq",
+  "assets": [
+    {
+      "output": "public/media/hlq/images/home.webp",
+      "source": "https://tuhardy.github.io/hlq/",
+      "capturedAt": "2026-12-31",
+      "operation": "Screenshot of the deployed home screen at 390 by 844 pixels, encoded as WebP without cropping",
+      "usage": "Embedded in the locally authored HLQ SVG project cover; the playable iframe continues to load the independently deployed game"
+    }
+  ]
+}

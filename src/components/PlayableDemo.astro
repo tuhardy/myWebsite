@@ -1,0 +1,137 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  url: string;
+}
+
+const { title, url } = Astro.props;
+---
+
+<section class="playable-demo" id="play" data-playable-demo data-state="idle" aria-label={`${title}站内试玩`} aria-busy="false">
+  <div class="playable-stage">
+    <div class="playable-poster" data-playable-poster><slot /></div>
+    <iframe
+      id="project-game-frame"
+      class="playable-frame"
+      data-playable-frame
+      data-src={url}
+      title={`${title}在线试玩`}
+      allow="fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      hidden
+    ></iframe>
+    <div class="playable-loading" data-playable-loading hidden>
+      <strong>正在加载游戏</strong>
+      <span>首次加载需要连接 GitHub Pages。</span>
+    </div>
+  </div>
+  <div class="playable-toolbar">
+    <div class="playable-copy">
+      <strong data-playable-status aria-live="polite">站内试玩 · 按需加载</strong>
+      <span>点击后加载独立部署的游戏，也可以直接新窗口打开。</span>
+    </div>
+    <div class="playable-actions">
+      <a class="new-window" href={url} target="_blank" rel="noreferrer">新窗口打开<Icon name="external" size={15} /></a>
+      <button class="button playable-button" type="button" data-playable-button aria-controls="project-game-frame">
+        <Icon name="play" size={16} /><span data-playable-button-label>站内试玩</span>
+      </button>
+    </div>
+  </div>
+  <noscript><p class="noscript-note">当前浏览器未启用 JavaScript，请使用“新窗口打开”进入游戏。</p></noscript>
+</section>
+
+<style>
+  .playable-demo { overflow: hidden; scroll-margin-top: 90px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); }
+  .playable-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 8.4; background: #d9eeea; }
+  .playable-demo:not([data-state="idle"]) .playable-stage { height: 820px; height: min(860px, calc(100svh - 24px)); min-height: 720px; aspect-ratio: auto; }
+  .playable-poster { width: 100%; height: 100%; }
+  .playable-frame { display: block; width: 100%; height: 100%; border: 0; background: #d7ebe8; }
+  .playable-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 7px; padding: 24px; background: #d9eeea; color: #183d4b; text-align: center; }
+  .playable-loading strong { font-size: 18px; }
+  .playable-loading span { color: #355e68; font-size: 13px; }
+  .playable-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 17px; border-top: 1px solid var(--line); }
+  .playable-copy strong { display: block; font-size: 13px; font-weight: 650; }
+  .playable-copy > span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .playable-actions { display: flex; flex: none; align-items: center; gap: 14px; }
+  .new-window { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .new-window:hover { color: var(--blue); }
+  .playable-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+  .playable-demo [hidden] { display: none !important; }
+  .noscript-note { margin: 0; padding: 0 17px 15px; color: var(--muted); font-size: 12px; }
+  :global(html:not(.js)) .playable-button { display: none; }
+  @media (max-width: 680px) {
+    .playable-stage { aspect-ratio: 16 / 10; }
+    .playable-toolbar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
+    .playable-actions { width: 100%; justify-content: space-between; }
+    .playable-button { flex: 1; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-playable-demo]').forEach((root) => {
+    const poster = root.querySelector<HTMLElement>('[data-playable-poster]');
+    const frame = root.querySelector<HTMLIFrameElement>('[data-playable-frame]');
+    const loading = root.querySelector<HTMLElement>('[data-playable-loading]');
+    const button = root.querySelector<HTMLButtonElement>('[data-playable-button]');
+    const status = root.querySelector<HTMLElement>('[data-playable-status]');
+    const buttonLabel = root.querySelector<HTMLElement>('[data-playable-button-label]');
+    if (!poster || !frame || !loading || !button || !status || !buttonLabel) return;
+
+    const url = frame.dataset.src;
+    if (!url) return;
+
+    let requested = false;
+    let loadTimer: number | undefined;
+    const clearLoadTimer = () => {
+      if (loadTimer !== undefined) window.clearTimeout(loadTimer);
+      loadTimer = undefined;
+    };
+
+    const loadGame = () => {
+      requested = true;
+      clearLoadTimer();
+      root.dataset.state = 'loading';
+      root.setAttribute('aria-busy', 'true');
+      poster.hidden = true;
+      frame.hidden = false;
+      loading.hidden = false;
+      button.disabled = true;
+      buttonLabel.textContent = '正在加载';
+      status.textContent = '正在加载游戏…';
+      frame.src = url;
+      loadTimer = window.setTimeout(() => {
+        if (root.dataset.state !== 'loading') return;
+        status.textContent = '加载时间较长，可继续等待或新窗口打开。';
+        button.disabled = false;
+        buttonLabel.textContent = '重试加载';
+      }, 12000);
+    };
+
+    frame.addEventListener('load', () => {
+      if (!requested || frame.getAttribute('src') !== url) return;
+      clearLoadTimer();
+      root.dataset.state = 'ready';
+      root.setAttribute('aria-busy', 'false');
+      loading.hidden = true;
+      button.disabled = false;
+      buttonLabel.textContent = '重新加载';
+      status.textContent = '游戏已加载，可以开始。';
+    });
+
+    frame.addEventListener('error', () => {
+      if (!requested) return;
+      clearLoadTimer();
+      root.dataset.state = 'error';
+      root.setAttribute('aria-busy', 'false');
+      loading.hidden = true;
+      button.disabled = false;
+      buttonLabel.textContent = '重试加载';
+      status.textContent = '游戏未能加载，请重试或新窗口打开。';
+    });
+
+    button.addEventListener('click', loadGame);
+  });
+</script>

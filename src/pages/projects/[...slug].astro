@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import LaoshanCodeMv from '../../components/case-studies/LaoshanCodeMv.astro';
+import PlayableDemo from '../../components/PlayableDemo.astro';
 import Icon from '../../components/Icon.astro';
 import { getOrderedProjects } from '../../utils/content';
 
@@ -17,6 +18,7 @@ const { Content } = await render(project);
 const projects = await getOrderedProjects();
 const currentIndex = projects.findIndex((item) => item.id === project.id);
 const nextProject = projects[(currentIndex + 1) % projects.length];
+const isPlayable = project.data.playable && Boolean(project.data.demo);
 ---
 <BaseLayout title={project.data.title} description={project.data.description}>
   {project.data.caseStudy === 'laoshan' ? (
@@ -29,9 +31,25 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
       <div class="detail-meta"><span>{project.data.category}</span><time>{project.data.year}</time></div>
       <p>{project.data.description}</p>
       <div class="tags">{project.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
-      {(project.data.demo || project.data.repository) && <div class="detail-links">{project.data.demo && <a class="button" href={project.data.demo} target="_blank" rel="noreferrer">访问在线项目<Icon name="external" /></a>}{project.data.repository && <a class="button button-secondary" href={project.data.repository} target="_blank" rel="noreferrer"><Icon name="github" />查看源代码</a>}</div>}
+      {(project.data.demo || project.data.repository) && (
+        <div class="detail-links">
+          {isPlayable && <a class="button" href="#play">站内试玩<Icon name="play" size={16} /></a>}
+          {project.data.demo && (
+            <a class={isPlayable ? 'button button-secondary' : 'button'} href={project.data.demo} target="_blank" rel="noreferrer">
+              {isPlayable ? '新窗口打开' : '访问在线项目'}<Icon name="external" />
+            </a>
+          )}
+          {project.data.repository && <a class="button button-secondary" href={project.data.repository} target="_blank" rel="noreferrer"><Icon name="github" />查看源代码</a>}
+        </div>
+      )}
     </header>
-    <div class="detail-visual"><ProjectVisual variant={project.data.visual} title={project.data.title} cover={project.data.cover} coverAlt={project.data.coverAlt} /></div>
+    {isPlayable ? (
+      <PlayableDemo title={project.data.title} url={project.data.demo!}>
+        <ProjectVisual variant={project.data.visual} title={project.data.title} cover={project.data.cover} coverAlt={project.data.coverAlt} />
+      </PlayableDemo>
+    ) : (
+      <div class="detail-visual"><ProjectVisual variant={project.data.visual} title={project.data.title} cover={project.data.cover} coverAlt={project.data.coverAlt} /></div>
+    )}
     <div class="detail-body narrow-container"><div class="prose"><Content /></div></div>
     <nav class="next-entry" aria-label="下一个项目"><span>继续浏览</span><a href={`/projects/${nextProject.id}/`}><span><small>下一个项目</small><strong>{nextProject.data.title}</strong></span><Icon name="arrow" size={22} /></a></nav>
   </article>
